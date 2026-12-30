@@ -1,0 +1,304 @@
+{
+  "numeros": {
+    "zero": 0,
+    "um": 1,
+    "uma": 1,
+    "dois": 2,
+    "duas": 2,
+    "tres": 3,
+    "quatro": 4,
+    "cinco": 5,
+    "seis": 6,
+    "sete": 7,
+    "oito": 8,
+    "nove": 9,
+    "dez": 10,
+    "onze": 11,
+    "doze": 12,
+    "treze": 13,
+    "quatorze": 14,
+    "catorze": 14,
+    "quinze": 15,
+    "dezesseis": 16,
+    "dezessete": 17,
+    "dezoito": 18,
+    "dezenove": 19,
+    "vinte": 20,
+    "trinta": 30,
+    "quarenta": 40,
+    "cinquenta": 50
+  },
+  "dezenas": [
+    "vinte",
+    "trinta",
+    "quarenta",
+    "cinquenta"
+  ],
+  "dias": {
+    "domingo": 0,
+    "segunda": 1,
+    "terca": 2,
+    "quarta": 3,
+    "quinta": 4,
+    "sexta": 5,
+    "sabado": 6
+  },
+  "meses": {
+    "janeiro": 1,
+    "fevereiro": 2,
+    "marco": 3,
+    "abril": 4,
+    "maio": 5,
+    "junho": 6,
+    "julho": 7,
+    "agosto": 8,
+    "setembro": 9,
+    "outubro": 10,
+    "novembro": 11,
+    "dezembro": 12
+  },
+  "saudacao": "^(?:alo|oi|oie|ola|opa|e ai|bom dia|boa tarde|boa noite)(?: (?:alo|oi|oie|ola|opa|e ai|bom dia|boa tarde|boa noite|tudo (?:bem|bom|certo|joia|tranquilo)))* ?",
+  "periodos": [
+    [
+      "manha",
+      "\\b(manha|cedo|cedinho|antes do almoco)\\b"
+    ],
+    [
+      "tarde",
+      "\\b(tarde|tardinha|depois do almoco|apos o almoco)\\b"
+    ],
+    [
+      "noite",
+      "\\b(noite|noitinha)\\b"
+    ]
+  ],
+  "intencoes": [
+    [
+      "pessoa",
+      "\\bfalar com\\b|\\b(atendente|humano|humana|pessoa de verdade|gente de verdade|ser humano)\\b|\\bme (passa|transfere|transfira) (pro|pra|para)\\b|\\b(passa|transfere|chama) (pro|pra|para|o) (o )?(nilo|dono|barbeiro|gerente)\\b"
+    ],
+    [
+      "cancelar",
+      "\\b(cancel\\w*|desmarc\\w*|desist\\w*)\\b|\\bnao (vou|posso|consigo|vai dar|da) (mais )?(pra |para )?(poder )?(ir|comparecer|aparecer)\\b|\\bnao vou (mais )?(poder|conseguir)\\b"
+    ],
+    [
+      "remarcar",
+      "\\b(remarc\\w*|reagend\\w*|adiar|adia|antecipar|antecipa)\\b|\\b(mudar|muda|mudo|trocar|troca|troco|alterar|altera|passar|passa|jogar|joga|transferir|transfere) (o |a |de |meu |minha |esse |essa |pra |para )*(horario|hora|dia|data|agendamento|marcacao|corte|barba)\\b|\\b(pra|para) outro (dia|horario)\\b"
+    ],
+    [
+      "meu_horario",
+      "\\b(meu|minha) (horario|hora|agendamento|marcacao)\\b|\\bque (dia|horas?) (e |eh |que )?(eu )?(marquei|agendei|ta marcado|esta marcado|ficou marcado|ficou|era)\\b|\\bquando (e|eh|ficou|era) (o )?meu\\b|\\btenho (algum |um )?horario( marcado)?\\b|\\bmarcado pra quando\\b"
+    ],
+    [
+      "preco",
+      "\\bquanto (custa|e|eh|fica|sai|ta|esta|que e|que custa|cobra\\w*|voces cobram|vai (dar|ficar|sair|custar))\\b|\\b(preco|precos|valor|valores|tabela)\\b"
+    ],
+    [
+      "funcionamento",
+      "\\bque horas? (que )?(voces )?(abre\\w*|fecha\\w*|comeca\\w*|termina\\w*)\\b|\\bate que horas?\\b|\\b(abre|abrem|abrir|aberto|aberta|fecha|fecham|fechado|fechada|funciona|funcionam|funcionamento|expediente)\\b|\\bhorario de atendimento\\b|\\b(atende|atendem|trabalha|trabalham) (de|no|na|nos|aos|ate|hoje|amanha|sabado|domingo|segunda|feriado)\\b"
+    ],
+    [
+      "endereco",
+      "\\bonde (fica|e|eh|que fica|voces ficam|esta|que e)\\b|\\bfica onde\\b|\\b(endereco|localizacao|ponto de referencia)\\b|\\b(qual|que) (e |eh )?(a )?rua\\b|\\bcomo (eu )?(chego|faco pra chegar)\\b"
+    ],
+    [
+      "marcar",
+      "\\b(marcar|marca|marque|marcando|marcacao|agendar|agenda|agendo|agende|agendando|agendamento|reservar|reserva|reserve|encaixe|encaixar|encaixa)\\b|\\btem (horario|vaga|como)\\b|\\b(quero|queria|gostaria de|preciso|vou|posso|da pra|tem como) (cortar|fazer|aparar|dar um|passar ai)\\b|\\bhorario (pra|para)\\b"
+    ],
+    [
+      "despedida",
+      "\\b(tchau|ate logo|ate mais|ate breve|ate la|so isso|era isso|era so isso|e so isso|mais nada|nada mais|por enquanto e so|valeu|falou|abraco|bom trabalho)\\b|^(muito )?obrigad[oa]( viu| hein| ta)?$|\\bnao (muito )?obrigad[oa]\\b|\\bobrigad[oa] (tchau|ate)\\b"
+    ],
+    [
+      "repetir",
+      "\\b(repete|repetir|repita|fala de novo|falar de novo|outra vez|nao entendi|nao ouvi|nao escutei|nao compreendi|pode repetir)\\b|^(como|hein|o que)$"
+    ]
+  ],
+  "sim_frases": "\\b(nao tem problema|sem problema|sem problemas|tudo bem|tudo certo|tudo otimo|pode sim|claro que sim|com certeza)\\b",
+  "sim": "\\b(sim|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|serve|confirmo|confirma|confirmado|bora|ta bom|ta otimo|ta certo|esta bom|esta certo|esta otimo|manda ver)\\b|\\bpode\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por|botar|dizer))",
+  "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b",
+  "duvida": "\\b(depois eu|depois confirmo|depois ligo|depois vejo|depois marco|vou pensar|vou ver|deixa eu (ver|pensar|olhar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um instante|calma)\\b",
+  "ordinais": [
+    [
+      1,
+      "\\b(primeir[oa]|qualquer um|qualquer uma|qualquer horario|tanto faz)\\b"
+    ],
+    [
+      2,
+      "\\b(segundo|segunda opcao|do meio)\\b"
+    ],
+    [
+      3,
+      "\\b(terceir[oa])\\b"
+    ],
+    [
+      -1,
+      "\\b(ultim[oa])\\b"
+    ]
+  ],
+  "campos": [
+    [
+      "dia",
+      "\\b(o dia|a data|outro dia|de dia)\\b"
+    ],
+    [
+      "hora",
+      "\\b(a hora|o horario|outra hora|outro horario|de hora|de horario)\\b"
+    ],
+    [
+      "servico",
+      "\\b(o servico|outro servico|de servico)\\b"
+    ]
+  ],
+  "sem_servico": "\\bsem (a |o )?(barba|corte|cabelo)\\b|\\bnao (e |eh |quero |precisa |precisa d[ao] |vou querer |o |a )*(barba|corte|cabelo)\\b|\\b(barba|corte|cabelo) (nao|nao precisa|nao quero)( ,|$)",
+  "nome_marcas": [
+    [
+      "meu",
+      "nome",
+      "e"
+    ],
+    [
+      "o",
+      "nome",
+      "e"
+    ],
+    [
+      "nome",
+      "dele",
+      "e"
+    ],
+    [
+      "nome",
+      "dela",
+      "e"
+    ],
+    [
+      "me",
+      "chamo"
+    ],
+    [
+      "no",
+      "nome",
+      "de"
+    ],
+    [
+      "no",
+      "nome",
+      "do"
+    ],
+    [
+      "no",
+      "nome",
+      "da"
+    ],
+    [
+      "em",
+      "nome",
+      "de"
+    ],
+    [
+      "em",
+      "nome",
+      "do"
+    ],
+    [
+      "em",
+      "nome",
+      "da"
+    ]
+  ],
+  "nome_enchimento": [
+    "e",
+    "eh",
+    "aqui",
+    "sou",
+    "fala",
+    "meu",
+    "minha",
+    "nome",
+    "o",
+    "a",
+    "os",
+    "as",
+    "pode",
+    "colocar",
+    "coloca",
+    "botar",
+    "bota",
+    "por",
+    "poe",
+    "ser",
+    "no",
+    "na",
+    "em",
+    "de",
+    "do",
+    "da",
+    "com",
+    "pra",
+    "para",
+    "pro",
+    "mesmo",
+    "como",
+    "chamo",
+    "me",
+    "chama",
+    "se",
+    "eu",
+    "la",
+    "ai",
+    "ta",
+    "esta",
+    "marca",
+    "marcar",
+    "deixa",
+    "fica",
+    "vai",
+    "so",
+    "apenas",
+    "filho",
+    "filha",
+    "esposa",
+    "marido",
+    "pai",
+    "mae",
+    "irmao",
+    "irma",
+    "neto",
+    "dele",
+    "dela",
+    "seu",
+    "dona",
+    "senhor",
+    "senhora",
+    "mim",
+    "ele",
+    "ela"
+  ],
+  "nome_fim": [
+    "aqui",
+    "e",
+    "falando",
+    "favor",
+    "mesmo",
+    "nao",
+    "obrigada",
+    "obrigado",
+    "ok",
+    "pode",
+    "por",
+    "queria",
+    "quero",
+    "sim",
+    "ta",
+    "viu"
+  ],
+  "nome_particulas": [
+    "da",
+    "de",
+    "do",
+    "das",
+    "dos"
+  ],
+  "so_servico": "\\b(so|somente|apenas) (o |a |de |um |uma )?(barba|corte|cabelo)\\b"
+}

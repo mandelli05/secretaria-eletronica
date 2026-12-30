@@ -1,0 +1,11 @@
+{
+  "name": "secretaria-eletronica",
+  "version": "1.0.0",
+  "description": "Agente de voz que atende o telefone e marca horário. Estes scripts testam o JavaScript da página.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test testes/*.test.mjs"
+  }
+}
