@@ -114,3 +114,62 @@ def test_fala_vazia_ou_sem_sentido_nao_vira_nada(negocio):
     for texto in ("", "   ", "...", "blá blá blá", "asdf qwer", "🙂"):
         f = ficha(negocio, texto)
         assert not f.entendeu and not f.tem_dado
+
+
+@pytest.mark.parametrize("texto, sim, sobra", [
+    ("sim, por favor", True, []), ("pode confirmar, moça", True, []), ("isso, sexta às quatro da tarde", True, []),
+    ("pode marcar sim", True, []), ("tá ótimo esse horário", True, []), ("sim, no nome de Carlos", True, []),
+    ("sim, mas só se for com o Nilo", True, ["mas", "so", "se", "for", "com", "nilo"]),
+    ("ok google, que horas são", True, ["google", "que", "horas", "sao"]),
+    ("pode ser no nome da minha esposa?", True, ["nome", "minha", "esposa"]),
+    ("sim, vocês têm estacionamento?", True, ["voces", "tem", "estacionamento"]),
+    ("pode não", False, []), ("claro que não", False, []), ("tá bom não", False, []), ("sim, quer dizer, não", False, []),
+    ("serve não, muito tarde", None, []), ("sim, mas não sei", None, [])])
+def test_o_que_sobra_junto_do_sim(negocio, texto, sim, sobra):
+    """O ouvido diz sim e avisa o que veio junto e ele não entendeu. Quem decide se confirma é o atendente."""
+    f = ficha(negocio, texto, "confirmar")
+    assert (f.sim, f.sobra) == (sim, sobra)
+
+
+@pytest.mark.parametrize("texto, relativo", [
+    ("tem mais tarde?", "tarde"), ("pode ser um pouco mais cedo?", "cedo"), ("mais tarde", "tarde"), ("bem mais cedo", "cedo"),
+    ("o mais cedo possível", None), ("o mais tarde que der", None), ("mais tarde eu ligo", None), ("eu confirmo mais tarde", None),
+    ("à tarde", None)])
+def test_mais_cedo_e_mais_tarde(negocio, texto, relativo):
+    assert ficha(negocio, texto, "hora").relativo == relativo
+
+
+def test_quem_pede_tempo_nao_marca_dia(negocio):
+    f = ficha(negocio, "combinado, eu confirmo amanhã", "confirmar")
+    assert (f.sim, f.dia, f.duvida) == (None, None, True)
+    assert ficha(negocio, "pode ser amanhã", "dia").dia == "2027-01-07"
+
+
+def test_em_vez_de_tira_o_dia_que_sai(negocio):
+    assert ficha(negocio, "pode ser na quinta em vez de sexta?", "confirmar").dia == "2027-01-07"
+    assert ficha(negocio, "sábado no lugar da sexta", "dia").dia == "2027-01-09"
+
+
+def test_numero_com_coisa_depois_nao_e_hora(negocio):
+    assert ficha(negocio, "pode marcar dois horários?", "confirmar").hora is None
+    assert ficha(negocio, "às duas", "confirmar").hora == 14 * 60
+    f = ficha(negocio, "os dois", "confirmar")
+    assert (f.servico, f.hora) == ("completo", None)
+
+
+def test_falar_com_so_chama_pessoa_se_for_gente_da_barbearia(negocio):
+    assert ficha(negocio, "quero falar com o Nilo").intencao == "pessoa"
+    assert ficha(negocio, "Eu queria falar direto com o Nilo").intencao == "pessoa"
+    assert ficha(negocio, "tem alguém aí que possa me atender?").intencao == "pessoa"
+    assert ficha(negocio, "vou falar com meu marido e retorno", "confirmar").intencao is None
+
+
+def test_falou_so_e_tchau_quando_e_tchau(negocio):
+    assert ficha(negocio, "falou, valeu").intencao == "despedida"
+    assert ficha(negocio, "certo, que dia você falou?", "confirmar").intencao is None
+
+
+def test_fechado_respondendo_a_confirmacao_e_sim(negocio):
+    assert ficha(negocio, "fechado", "confirmar").intencao is None
+    assert ficha(negocio, "fechado, se meu carro ficar pronto", "confirmar").intencao is None
+    assert ficha(negocio, "vocês estão fechados hoje? tá fechado?").intencao == "funcionamento"

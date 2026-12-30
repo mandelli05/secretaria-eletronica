@@ -75,7 +75,7 @@
   "intencoes": [
     [
       "pessoa",
-      "\\bfalar com\\b|\\b(atendente|humano|humana|pessoa de verdade|gente de verdade|ser humano)\\b|\\bme (passa|transfere|transfira) (pro|pra|para)\\b|\\b(passa|transfere|chama) (pro|pra|para|o) (o )?(nilo|dono|barbeiro|gerente)\\b"
+      "\\bfalar (direto |diretamente |so )?com (o |a |um |uma |algum |alguma |esse |essa )?(nilo|dono|dona|barbeiro|gerente|atendente|alguem|pessoa|gente|humano|humana|voces|ele|responsavel)\\b|\\b(alguem|uma pessoa) (ai )?(que possa|que pode|pra|para) (me )?atender\\b|\\b(atendente|humano|humana|pessoa de verdade|gente de verdade|ser humano)\\b|\\bme (passa|transfere|transfira) (pro|pra|para)\\b|\\b(passa|transfere|chama) (pro|pra|para|o) (o )?(nilo|dono|barbeiro|gerente)\\b"
     ],
     [
       "cancelar",
@@ -107,7 +107,7 @@
     ],
     [
       "despedida",
-      "\\b(tchau|ate logo|ate mais|ate breve|ate la|so isso|era isso|era so isso|e so isso|mais nada|nada mais|por enquanto e so|valeu|falou|abraco|bom trabalho)\\b|^(muito )?obrigad[oa]( viu| hein| ta)?$|\\bnao (muito )?obrigad[oa]\\b|\\bobrigad[oa] (tchau|ate)\\b"
+      "\\b(tchau|ate logo|ate mais|ate breve|ate la|so isso|era isso|era so isso|e so isso|mais nada|nada mais|por enquanto e so|valeu|abraco|bom trabalho)\\b|^(muito )?obrigad[oa]( viu| hein| ta)?$|\\bnao (muito )?obrigad[oa]\\b|\\bobrigad[oa] (tchau|ate)\\b|^(entao |ta |ta bom |beleza |ok |valeu |obrigad[oa] )*falou( valeu| obrigad[oa]| tchau| ate mais)*$"
     ],
     [
       "repetir",
@@ -115,9 +115,9 @@
     ]
   ],
   "sim_frases": "\\b(nao precisa mudar nada|nao precisa mudar|nao muda nada|nao tem problema|sem problema|sem problemas|tudo bem|tudo certo|tudo otimo|pode sim|claro que sim|com certeza)\\b",
-  "sim": "\\b(sim|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|serve|confirmo|confirma|confirmado|bora|ta bom|ta otimo|ta certo|esta bom|esta certo|esta otimo|manda ver)\\b|\\bpode\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por|botar|dizer))",
-  "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b",
-  "duvida": "\\b(depois eu|depois confirmo|depois ligo|depois vejo|depois marco|vou pensar|vou ver|deixa eu (ver|pensar|olhar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um instante|calma)\\b",
+  "sim": "\\b(sim|afirmativo|joia|legal|show|certissimo|tranquilo|cancela|desmarca|mandar ver|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|serve|confirmo|confirma|confirmado|bora|ta bom|ta otimo|ta certo|esta bom|esta certo|esta otimo|manda ver)\\b|\\bpode\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por(?! favor| gentileza)|botar|dizer))",
+  "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|esquecer|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b",
+  "duvida": "\\b((eu |te |eu te )?(confirmo|aviso|ligo|retorno|falo|vejo|marco) (amanha|depois|mais tarde|outra hora|outro dia|semana que vem)|(amanha|mais tarde) (eu |te |eu te )?(confirmo|aviso|ligo|retorno|vejo|falo)|vou (falar|perguntar|confirmar|checar|conferir) com|deixa eu (pegar|confirmar|falar|perguntar)|te aviso|te ligo|eu ligo|ligo depois|ja volto|um minutinho|um segundo|nao tenho certeza|depois eu|depois confirmo|depois ligo|depois vejo|depois marco|vou pensar|vou ver|deixa eu (ver|pensar|olhar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um instante|calma)\\b",
   "ordinais": [
     [
       1,
@@ -379,8 +379,17 @@
     "pelas",
     "pelos",
     "ao",
-    "aos"
+    "aos",
+    "fechar",
+    "gentileza",
+    "nesse",
+    "nessa",
+    "neste",
+    "nesta"
   ],
   "relativo": "(?:^| )(o )?(?:um pouco |um pouquinho |bem )?mais (tarde|cedo)\\b(?! possivel| que )",
-  "relativo_nao": "\\b(ligo|ligar|liga|retorno|retornar|volto|confirmo|vejo|falo|aviso)\\b"
+  "relativo_nao": "\\b(ligo|ligar|liga|retorno|retornar|volto|confirmo|vejo|falo|aviso)\\b",
+  "junto": "\\b(tambem|junto|juntos|alem disso|acrescenta|acrescentar|adiciona|adicionar|inclui|incluir)\\b",
+  "em_vez": "\\b(?:em vez|ao inves|no lugar|em lugar) (?:de|da|do)(?: (?:a|o|na|no))? $",
+  "nao_e_hora": "(?![:/]| (?:horarios?|pessoas?|cortes?|barbas?|vezes|vez|dias?|semanas?|meses|mes|minutos?|minutinhos?|reais|real|coisas?|opcoes|filhos?|criancas?|anos?)\\b)"
 }

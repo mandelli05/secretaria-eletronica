@@ -1,4 +1,4 @@
-"""Ligações sorteadas e fichas de sabotador: as cinco regras da casa têm que valer sempre."""
+"""Ligações sorteadas e fichas de sabotador: as regras da casa têm que valer sempre."""
 import caos
 
 
@@ -29,3 +29,17 @@ def test_o_corretor_do_caos_enxerga_uma_quebra(negocio, agenda):
     quebras = caos.conferir_banco(agenda, negocio)
     assert any("dois no mesmo horário" in q for q in quebras) and any("fora do expediente" in q for q in quebras)
     assert any("duração errada" in q for q in quebras) and any("nome estranho" in q for q in quebras)
+
+
+def test_sem_a_trava_do_sim_limpo_o_caos_apita(monkeypatch):
+    """A regra 6 tem que enxergar: se o atendente aceitar "sim, mas...", o caos acusa."""
+    from secretaria.atendente import Atendente
+    original = Atendente.receber
+
+    def sem_trava(self, f, agora, de_modelo=False):
+        f.sobra = []                      # finge que o ouvido entendeu a frase inteira
+        return original(self, f, agora, de_modelo)
+
+    monkeypatch.setattr(Atendente, "receber", sem_trava)
+    quebras = caos.rodar(300, semente=3)["quebras"]
+    assert len(quebras) > 5 and all("não era um sim" in q for q in quebras)

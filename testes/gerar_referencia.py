@@ -41,7 +41,7 @@ EXTRAS = ["Às 15h30, Sábado!", "dia 31", "29/02", "10/02/27", "primeiro de mar
 
 def enxuta(d: dict) -> dict:
     """Sem os campos vazios, para o arquivo não ficar enorme. O teste põe de volta."""
-    return {k: v for k, v in d.items() if v is not None and not (k == "saudou" and v is False) and not (k == "sobra" and v == [])}
+    return {k: v for k, v in d.items() if v is not None and v != [] and not (k in ("saudou", "junto", "duvida") and v is False)}
 
 
 def ouvido(negocio: dict) -> list[dict]:
@@ -123,13 +123,14 @@ def ligacoes(negocio: dict, grupos: int = 16, por_grupo: int = 10) -> list[dict]
 
 
 def sins(negocio: dict) -> list[dict]:
-    """O ensaio do sim, fala por fala: o que ela respondeu e se a agenda mudou."""
-    prova = json.loads((RAIZ / "provas" / "sim_ensaio.json").read_text("utf-8"))
+    """O ensaio e a prova do sim, fala por fala: o que ela respondeu e se a agenda mudou."""
     saida = []
-    for item in prova["falas"]:
-        atendente, agenda, agora = sim.na_pergunta(negocio, prova["hoje"], item["cena"])
-        r = atendente.receber(ouvir(item["fala"], prova["hoje"], negocio["servicos"], atendente.esperando), agora)
-        saida.append({"cena": item["cena"], "fala": item["fala"], "falas": r.falas, "eventos": r.eventos, "depois": agenda.todos()})
+    for arquivo in ("sim_ensaio.json", "sim_prova.json"):
+        prova = json.loads((RAIZ / "provas" / arquivo).read_text("utf-8"))
+        for item in prova["falas"]:
+            atendente, agenda, agora = sim.na_pergunta(negocio, prova["hoje"], item["cena"])
+            r = atendente.receber(ouvir(item["fala"], prova["hoje"], negocio["servicos"], atendente.esperando), agora)
+            saida.append({"cena": item["cena"], "fala": item["fala"], "falas": r.falas, "eventos": r.eventos, "depois": agenda.todos()})
     return saida
 
 

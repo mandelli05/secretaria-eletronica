@@ -6,9 +6,10 @@ export const ESPERA_NUMERO_SOLTO = ['hora', 'confirmar', 'mudar'];
 const DEPOIS_DE_UMA = new Set(['hora', 'horas', 'e', 'da', 'de', 'semana', 'semanas']);
 const ANTES_DE_UMA = new Set(['a', 'as', 'pela', 'pelas', 'da', 'das', 'ate']);
 
-/* relativo: "mais cedo" ou "mais tarde" do que o horário que estava na conversa. sobra: junto de um sim, as palavras que o ouvido não entendeu */
+/* relativo: "mais cedo" ou "mais tarde" do que o horário que estava na conversa. junto: "a barba também", o serviço se soma ao que
+   já estava pedido. duvida: a pessoa pediu tempo. sobra: junto de um sim, as palavras que o ouvido não entendeu */
 export const fichaVazia = () => ({ intencao: null, sim: null, servico: null, dia: null, hora: null, periodo: null, desde: null,
-  ate: null, ordinal: null, campo: null, nome: null, saudou: false, relativo: null, sobra: [] });
+  ate: null, ordinal: null, campo: null, nome: null, saudou: false, relativo: null, junto: false, duvida: false, sobra: [] });
 export const temDado = (f) => [f.servico, f.dia, f.hora, f.periodo, f.desde, f.ate, f.ordinal, f.campo, f.nome, f.relativo].some((v) => v !== null && v !== undefined);
 export const entendeu = (f) => f.intencao !== null || f.sim !== null || temDado(f) || f.saudou;
 
@@ -57,7 +58,8 @@ export function criarOuvido(lingua) {
   const re = (p, f = '') => new RegExp(p, f), todos = (p) => new RegExp(p, 'g');
   const SAUDACAO = re(lingua.saudacao), SIM_FRASES = todos(lingua.sim_frases), SIM = re(lingua.sim), NAO = re(lingua.nao), DUVIDA = re(lingua.duvida);
   const SIM_TODOS = todos(lingua.sim), NAO_NO_FIM = re('(?:' + lingua.nao + ')$'), ENCHE_SIM = lingua.sim_enchimento;
-  const RELATIVO = todos(lingua.relativo), RELATIVO_NAO = re(lingua.relativo_nao);
+  const RELATIVO = todos(lingua.relativo), RELATIVO_NAO = re(lingua.relativo_nao), JUNTO = re(lingua.junto), EM_VEZ = re(lingua.em_vez);
+  const DUVIDA_TODAS = todos(lingua.duvida), NAO_E_HORA = lingua.nao_e_hora;
   const PERIODOS = lingua.periodos.map(([nome, p]) => [nome, todos(p)]);
   const INTENCOES = lingua.intencoes.map(([nome, p]) => [nome, re(p)]);
   const ORDINAIS = lingua.ordinais.map(([n, p]) => [n, re(p)]), CAMPOS = lingua.campos.map(([nome, p]) => [nome, re(p)]);
@@ -83,10 +85,10 @@ export function criarOuvido(lingua) {
   // horas: cada padrão devolve (hora, minuto, período)
   const T_RELOGIO = todos('\\b(\\d{1,2}):(\\d{2})\\b(?: (?:horas? )?(?:da|de|a) ' + PER + '\\b)?');
   const T_HORAS = todos('\\b(\\d{1,2}) horas?\\b(?: e (meia|\\d{1,2})\\b)?(?: (?:da|de|a) ' + PER + '\\b)?');
-  const T_AS = todos('\\b(?:as|pelas|umas|pras|por volta das|por volta de|em torno das) (\\d{1,2})\\b(?![:/]| coisas| vezes| pessoas| opcoes)(?: e (meia|\\d{1,2})\\b)?(?: (?:horas? )?(?:da|de|a) ' + PER + '\\b)?');
+  const T_AS = todos('\\b(?:as|pelas|umas|pras|por volta das|por volta de|em torno das) (\\d{1,2})\\b' + NAO_E_HORA + '(?: e (meia|\\d{1,2})\\b)?(?: (?:horas? )?(?:da|de|a) ' + PER + '\\b)?');
   const T_A_UMA = todos('\\ba (1)\\b(?![:/]| dia| semana| mes| hora| pessoa| corte| barba| vez)(?: e (meia|\\d{1,2})\\b)?(?: (?:da|de) ' + PER + '\\b)?');
   const T_PERIODO = todos('\\b(\\d{1,2})(?: e (meia|\\d{1,2}))? (?:horas? )?(?:da|de) ' + PER + '\\b');
-  const T_E_MEIA = todos('\\b(\\d{1,2}) e (meia)\\b'), T_MEIO_DIA = todos('\\bmeio dia\\b(?: e (meia)\\b)?'), T_SOLTO = todos('\\b(\\d{1,2})\\b(?![:/])');
+  const T_E_MEIA = todos('\\b(\\d{1,2}) e (meia)\\b'), T_MEIO_DIA = todos('\\bmeio dia\\b(?: e (meia)\\b)?'), T_SOLTO = todos('\\b(\\d{1,2})\\b' + NAO_E_HORA); // "dois horários" e "duas pessoas" não são hora
   const AS_DUAS = /^(?:quero |pode ser |faz |vou querer )?(?:as duas|os dois)$/, OS_DOIS = /\bos 2\b/g;
 
   /* 'vinte e cinco' vira '25', 'tres' vira '3', 'dia primeiro' vira 'dia 1' */
@@ -237,6 +239,8 @@ export function criarOuvido(lingua) {
     for (const [nome, padrao] of INTENCOES) if (padrao.test(s)) { f.intencao = nome; break; }
     f.sim = simOuNao(s);
     f.relativo = relativoDe(s);
+    f.junto = JUNTO.test(s);
+    f.duvida = f.sim !== false && DUVIDA.test(s);
     f.servico = servicoDe(limpar(texto, true).replace(SAUDACAO, ''), servicos);
 
     let ultimo = -1;
@@ -245,9 +249,11 @@ export function criarOuvido(lingua) {
     let n = emAlgarismos(s.split(' ')).join(' ');
     const emNumeros = n;
     if (esperando === 'servico' && AS_DUAS.test(s)) { f.servico = 'completo'; n = apagar(n, [[0, n.length]]); } // "as duas", respondendo qual serviço, não é hora
-    n = apagar(n, [...n.matchAll(OS_DOIS)].map((m) => [m.index, m.index + m[0].length])); // "os dois" é corte e barba, nunca duas horas
-    const dias = datas(n, hoje);
-    if (dias.length) f.dia = ult(dias)[2];
+    const trechosDe = (padrao) => [...n.matchAll(padrao)].map((m) => [m.index, m.index + m[0].length]);
+    n = apagar(n, trechosDe(OS_DOIS)); // "os dois" é corte e barba, nunca duas horas
+    n = apagar(n, trechosDe(DUVIDA_TODAS)); // em "eu confirmo amanhã", amanhã não é o dia do horário
+    const dias = datas(n, hoje), ditas = dias.filter((d) => !EM_VEZ.test(n.slice(0, d[0]))); // em "quinta em vez de sexta", sexta é o dia que sai
+    if (ditas.length) f.dia = ult(ditas)[2];
     n = apagar(n, dias);
     const [desde, ate, trechos] = limites(n, f.periodo);
     f.desde = desde; f.ate = ate;
@@ -266,8 +272,9 @@ export function criarOuvido(lingua) {
 
     if (f.sim === true) {
       f.sobra = sobraDe(s, emNumeros, apagar(n, hs), f, servicos);
-      // "fechado", respondendo se pode confirmar, não é pergunta sobre o expediente
-      if (esperando === 'confirmar' && !f.sobra.length && ['funcionamento', 'preco', 'endereco', 'meu_horario'].includes(f.intencao)) f.intencao = null;
+      // "fechado", respondendo se pode confirmar, é um sim, e não pergunta sobre o expediente
+      const eOSim = f.intencao === 'funcionamento' && ['fechado', 'fecha', 'fechou'].includes(SIM.exec(s.replace(SIM_FRASES, 'sim'))[0]);
+      if (esperando === 'confirmar' && (eOSim || (!f.sobra.length && ['funcionamento', 'preco', 'endereco', 'meu_horario'].includes(f.intencao)))) f.intencao = null;
     }
     return f;
   };

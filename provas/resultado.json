@@ -2,7 +2,7 @@
  "falas": {
   "total": 126,
   "primeira": 109,
-  "depois": 111,
+  "depois": 113,
   "por_pergunta": {
    "abertura": [
     47,
@@ -205,42 +205,133 @@
    }
   ],
   "consertadas": [
+   "Eu queria falar direto com o Nilo",
+   "Tem alguém aí que possa me atender?",
    "qualquer um",
    "Ainda não, deixa eu ver uma coisa"
   ]
  },
  "ensaio": 80,
+ "sim": {
+  "antes": {
+   "nao_eram_sim": 74,
+   "sim_falso": 33,
+   "eram_sim": 60,
+   "sim_perdido": 2,
+   "falsos": [
+    "pode ser mais tarde?",
+    "pode ser no nome da minha esposa?",
+    "sim, mas só se for com o Nilo",
+    "ok, e se eu atrasar uns minutos?",
+    "beleza, deixa eu só confirmar com a minha mulher",
+    "claro que não",
+    "sim, se não chover",
+    "certo, e aceita cartão?",
+    "pode marcar pra semana que vem",
+    "tá bom não",
+    "pode não",
+    "sim, quer dizer, não",
+    "ok google, que horas são",
+    "sim, mas e se eu precisar desmarcar?",
+    "pode ser que eu atrase",
+    "pode ser que sim",
+    "certo, mais tarde eu confirmo",
+    "pode ser depois do almoço?",
+    "tá bom, mas muda o nome pra Pedro",
+    "positivo, mas pode ser meia hora antes?",
+    "sim, o Nilo que vai cortar?",
+    "pode cancelar",
+    "confirma não",
+    "ok então deixa pra lá",
+    "serve não, muito tarde",
+    "uhum, e o estacionamento?",
+    "maravilha, mas precisa pagar antes?",
+    "sim, quanto tempo demora?",
+    "sim, o de sábado",
+    "sim, mas quero marcar outro dia",
+    "tá bom, mas tem multa?",
+    "pode cancelar o das nove",
+    "pode ser mais tarde?"
+   ],
+   "perdidos": [
+    "fechado",
+    "pode deixar marcado"
+   ]
+  },
+  "primeira": {
+   "nao_eram_sim": 82,
+   "sim_falso": 0,
+   "eram_sim": 62,
+   "sim_perdido": 12,
+   "falsos": [],
+   "perdidos": [
+    "isso, pode fechar",
+    "pode, por favor",
+    "afirmativo",
+    "tá joia",
+    "show, pode marcar",
+    "pode mandar ver",
+    "sim, pode ser nesse horário mesmo",
+    "tá legal",
+    "pode deixar assim",
+    "certíssimo",
+    "sim, por gentileza",
+    "cancela, por favor"
+   ]
+  },
+  "depois": {
+   "nao_eram_sim": 82,
+   "sim_falso": 0,
+   "eram_sim": 62,
+   "sim_perdido": 1,
+   "falsos": [],
+   "perdidos": [
+    "pode deixar assim"
+   ]
+  },
+  "ensaio": {
+   "nao_eram_sim": 74,
+   "sim_falso": 0,
+   "eram_sim": 60,
+   "sim_perdido": 1,
+   "falsos": [],
+   "perdidos": [
+    "pode deixar marcado"
+   ]
+  }
+ },
  "caos": {
   "ligacoes": 2000,
-  "falas": 13365,
+  "falas": 13774,
   "do_modelo": 0,
-  "marcou": 287,
-  "remarcou": 42,
-  "cancelou": 102,
+  "marcou": 299,
+  "remarcou": 34,
+  "cancelou": 120,
   "quebras": 0
  },
  "sabotador": {
   "ligacoes": 2000,
-  "falas": 13553,
-  "do_modelo": 798,
-  "marcou": 303,
-  "remarcou": 35,
+  "falas": 13498,
+  "do_modelo": 728,
+  "marcou": 295,
+  "remarcou": 30,
   "cancelou": 118,
   "quebras": 0
  },
  "so_lixo": {
   "ligacoes": 2000,
-  "falas": 13751,
-  "do_modelo": 12368,
+  "falas": 13746,
+  "do_modelo": 12363,
   "marcou": 0,
   "remarcou": 0,
   "cancelou": 0,
   "quebras": 0
  },
  "igual": {
-  "fichas": 1996,
+  "fichas": 2434,
   "frases": 684,
-  "ligacoes": 160
+  "ligacoes": 160,
+  "respostas_do_sim": 278
  },
- "ms_por_fala": 0.2
+ "ms_por_fala": 0.23
 }

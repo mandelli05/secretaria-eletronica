@@ -19,7 +19,8 @@ export class Atendente {
       tropecos: 0, ultimas: [],
       gravado: null, // o último horário marcado ou remarcado nesta ligação
       ouviuTudo: true, chaveDaLeitura: '', serviu: true, informou: null,
-      quaseSim: false }); // veio um sim com mais coisa na frase: não vale como sim
+      quaseSim: false, // veio um sim com mais coisa na frase: não vale como sim
+      pediuTempo: false }); // "vou pensar", "espera"
     this.servicos = new Map(negocio.servicos.map((s) => [s.id, s]));
     this.zerar();
   }
@@ -73,7 +74,8 @@ export class Atendente {
       || f.desde !== null || f.ate !== null || f.ordinal !== null);
     if (this.quaseSim) f.sim = null;
     if (f.intencao === 'pessoa') return this.passar(r, 'Vou passar para o ' + this.quem + '. Um instante.');
-    if (f.intencao === 'repetir' && !temDado(f)) { r.falas = this.ultimas.length ? [...this.ultimas] : ['Pode falar.']; return r; }
+    if (f.intencao === 'repetir' && !temDado({ ...f, campo: null })) { r.falas = this.ultimas.length ? [...this.ultimas] : ['Pode falar.']; return r; } // "pode repetir a hora?" também é repetir
+    this.pediuTempo = f.duvida;
     this.serviu = entendeu(f);
     if (this.serviu) this.decidir(f, r); else this.tropeco(r, this.quaseSim ? 'Não peguei tudo.' : null);
     if (this.serviu) this.tropecos = 0;
@@ -99,7 +101,7 @@ export class Atendente {
       desde: inteiro(f.desde, 0, 1439), ate: inteiro(f.ate, 0, 1439), ordinal: inteiro(f.ordinal, -1, 9),
       campo: ['dia', 'hora', 'servico', 'nome'].includes(f.campo) ? f.campo : null,
       nome: nome || null, saudou: f.saudou === true,
-      relativo: ['cedo', 'tarde'].includes(f.relativo) ? f.relativo : null,
+      relativo: ['cedo', 'tarde'].includes(f.relativo) ? f.relativo : null, junto: f.junto === true, duvida: f.duvida === true,
       sobra: Array.isArray(f.sobra) ? f.sobra.filter((x) => typeof x === 'string').slice(0, 20) : [] };
   }
 
@@ -132,8 +134,8 @@ export class Atendente {
   /* um sim, um não ou um oi que não responde à pergunta que estava no ar */
   solto(f, r) {
     const e = this.esperando;
-    if (e === 'hora' && f.sim === true && this.ofertas.length > 1) this.tropeco(r, 'Qual deles: ' + fala.listaDeHoras(this.ofertas, ' ou ') + '?');
-    else if (e === 'hora' && f.campo === 'dia') { this.dia = null; this.hora = null; this.ofertas = []; this.andar(r); } // "pode ser outro dia?", no meio das ofertas
+    if (e === 'hora' && f.campo === 'dia') { this.dia = null; this.hora = null; this.ofertas = []; this.andar(r); } // "pode ser outro dia?", no meio das ofertas
+    else if (e === 'hora' && f.sim === true && this.ofertas.length > 1 && f.campo !== 'hora') this.tropeco(r, 'Qual deles: ' + fala.listaDeHoras(this.ofertas, ' ou ') + '?');
     else if (e === 'hora' && (f.sim === false || f.campo === 'hora')) { this.ofertas = []; r.falas.push('Tudo bem. Que horas fica melhor para você?'); }
     else if (['servico', 'dia', 'hora', 'nome'].includes(e)) this.tropeco(r);
     else {
@@ -188,7 +190,10 @@ export class Atendente {
   /* guarda o que a fala trouxe. Devolve se mudou serviço, dia, hora ou nome */
   absorver(f) {
     let mudou = false;
-    if (f.servico && f.servico !== this.servico && this.fluxo !== 'remarcar') { this.servico = f.servico; mudou = true; }
+    if (f.servico && f.servico !== this.servico && this.fluxo !== 'remarcar') {
+      if (!(f.junto && this.servico)) { this.servico = f.servico; mudou = true; }
+      else if ([f.servico, this.servico].sort().join() === 'barba,corte' && this.servicos.has('completo')) { this.servico = 'completo'; mudou = true; } // "a barba também": soma com o corte que já estava pedido
+    }
     if (f.dia && f.dia !== this.dia) { this.dia = f.dia; this.ofertas = []; mudou = true; }
     let base = null; // "tem mais tarde?": mais tarde do que a hora que estava na conversa
     if (f.relativo && f.hora === null) base = this.hora !== null ? this.hora : this.ofertas.length ? (f.relativo === 'tarde' ? Math.max : Math.min)(...this.ofertas) : null;
@@ -263,7 +268,7 @@ export class Atendente {
     let cabem = livres.filter((h) => this.cabe(h)), relativo = this.relativo;
     this.relativo = null;
     if (!cabem.length) {
-      if (relativo) r.falas.push((relativo === 'tarde' ? 'Mais tarde' : 'Mais cedo') + ' que isso não tenho vaga ' + fala.dia(this.dia, hoje, true) + '.');
+      if (relativo) r.falas.push((relativo === 'tarde' ? 'Mais tarde' : 'Mais cedo') + ' que isso não tenho vaga.');
       else r.falas.push(this.periodo === 'noite' ? 'À noite a barbearia não abre.' : 'Nesse horário não tenho vaga ' + fala.dia(this.dia, hoje, true) + '.');
       this.periodo = this.desde = this.ate = relativo = null;
       cabem = livres;
@@ -363,7 +368,7 @@ export class Atendente {
         this.esperando = 'mais';
       } else if (!this.eEsse(this.alvo, f)) { // "sim, o de sábado", e o horário lido era o de sexta
         const outro = this.agenda.doTelefone(this.telefone, this.agora).filter((h) => h.id !== this.alvo.id && this.eEsse(h, f));
-        if (outro.length === 1 && !this.quaseSim) {
+        if (outro.length === 1) {
           this.alvo = outro[0];
           r.falas.push('Achei o outro: ' + this.servicoDiaHora(this.alvo) + '.', 'Posso cancelar?');
           this.ouviuTudo = true; this.chaveDaLeitura = fala.hora(this.alvo.inicio);
@@ -484,6 +489,7 @@ export class Atendente {
     this.serviu = false;
     this.tropecos += 1;
     if (this.tropecos >= 3) { this.passar(r, 'Vou passar para o ' + this.quem + ', que ele resolve. Um instante.'); return; }
+    if (!dica && this.pediuTempo && this.esperando === 'confirmar') dica = 'Sem pressa.';
     r.falas.push(dica || this.dica());
     if (this.tropecos === 2) r.falas.push('Se preferir falar com o ' + this.quem + ', aperte zero.');
     if (this.esperando === 'confirmar') { // o sim tem que vir logo depois da leitura: lê de novo

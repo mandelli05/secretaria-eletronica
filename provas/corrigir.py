@@ -3,8 +3,9 @@
     python provas/corrigir.py            # corrige as falas, solta o caos e o sabotador e grava o resultado
     python provas/corrigir.py --ver      # só mostra as falas erradas
 
-provas/primeira.json guarda a primeira correção da prova, feita antes de qualquer conserto.
-É o número que vale, e este programa não mexe nele.
+provas/primeira.json guarda a primeira correção da prova das falas, feita antes de qualquer conserto.
+provas/sim_primeira.json faz o mesmo para a prova do sim (ver provas/sim.py), e provas/sim_antes.json
+guarda o que a regra antiga do sim fazia no ensaio. São os números que valem, e este programa não mexe neles.
 
 Uma fala só conta como certa se os cinco campos principais (intenção, serviço, dia, hora e nome)
 saírem iguais ao gabarito, inclusive os vazios. Sim e não, período, limites e ordem são conferidos
@@ -90,6 +91,7 @@ def tempo_por_fala(servicos: list[dict], negocio: dict) -> float:
 
 def tudo(ligacoes: int = 2000) -> dict:
     import caos
+    import sim
 
     negocio = json.loads((RAIZ / "dados" / "barbearia.json").read_text("utf-8"))
     primeira = json.loads((RAIZ / "provas" / "primeira.json").read_text("utf-8"))
@@ -101,17 +103,26 @@ def tudo(ligacoes: int = 2000) -> dict:
         return {"ligacoes": r["ligacoes"], "falas": r["falas"], "do_modelo": r["do_modelo"], "marcou": r["marcou"],
                 "remarcou": r["remarcou"], "cancelou": r["cancelou"], "quebras": len(r["quebras"])}
 
+    def do_sim(r: dict) -> dict:
+        return {"nao_eram_sim": r["nao_eram_sim"], "sim_falso": r["sim_falso"], "eram_sim": r["eram_sim"], "sim_perdido": r["sim_perdido"],
+                "falsos": [e["fala"] for e in r["falsos"]], "perdidos": [e["fala"] for e in r["perdidos"]]}
+
+    guardado = {nome: json.loads((RAIZ / "provas" / f"sim_{nome}.json").read_text("utf-8")) for nome in ("antes", "primeira")}
+
     return {
         "falas": {"total": primeira["falas"], "primeira": primeira["certas"], "depois": agora["certas"],
                   "por_pergunta": primeira["por_pergunta"], "erros": primeira["erros"],
                   "consertadas": [e["fala"] for e in primeira["erros"] if e["fala"] not in ainda]},
         "ensaio": corrigir("ensaio.json", negocio["servicos"])["certas"],
+        # antes: a regra antiga, no ensaio. primeira: a regra nova, na prova, corrigida uma vez. depois: a prova, hoje
+        "sim": {"antes": do_sim(guardado["antes"]), "primeira": do_sim(guardado["primeira"]),
+                "depois": do_sim(sim.corrigir("sim_prova.json", negocio)), "ensaio": do_sim(sim.corrigir("sim_ensaio.json", negocio))},
         "caos": resumo(caos.rodar(ligacoes, semente=7)),
         "sabotador": resumo(caos.rodar(ligacoes, semente=7, sabotador=True)),
         "so_lixo": resumo(caos.rodar(ligacoes, semente=7, sabotador=True, so_lixo=True)),
         "igual": {"fichas": len(referencia["ouvido"]),
                   "frases": sum(len(v) for v in referencia["fala"].values() if isinstance(v, list)),
-                  "ligacoes": sum(len(g["ligacoes"]) for g in referencia["ligacoes"])},
+                  "ligacoes": sum(len(g["ligacoes"]) for g in referencia["ligacoes"]), "respostas_do_sim": len(referencia["sim"])},
         "ms_por_fala": tempo_por_fala(negocio["servicos"], negocio),
     }
 
@@ -131,6 +142,9 @@ if __name__ == "__main__":
     (RAIZ / "provas" / "resultado.json").write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", "utf-8")
     f = r["falas"]
     print(f"falas: {f['primeira']} de {f['total']} na primeira correção ({f['depois']} depois dos consertos)")
+    for nome in ("antes", "primeira", "depois"):
+        s = r["sim"][nome]
+        print(f"sim, {nome}: sim falso em {s['sim_falso']} de {s['nao_eram_sim']}; sim perdido em {s['sim_perdido']} de {s['eram_sim']}")
     for nome in ("caos", "sabotador", "so_lixo"):
         print(nome + ":", {k: v for k, v in r[nome].items()})
     print("igual ao JavaScript em", r["igual"], "| ms por fala:", r["ms_por_fala"])

@@ -266,3 +266,128 @@ def test_o_atendente_aguenta_qualquer_ficha(negocio, agenda):
               Ficha(intencao="remarcar", dia="2027-01-10", hora=h(10), sim=True)):
         a.receber(f, AGORA)
     assert agenda.todos() == []
+
+
+# ------------------------------------------------------------------ o sim que grava tem que vir limpo
+
+def na_leitura(conversa):
+    """Uma ligação nova, com a agenda vazia, parada logo depois da leitura de volta."""
+    c = conversa()
+    for x in c.agenda.todos():
+        c.agenda.cancelar(x["id"], x["telefone"])
+    c.diz("quero marcar um corte sexta às quatro da tarde")
+    assert c.diz("Carlos") == "Então fica assim: corte, sexta-feira, dia oito, às quatro da tarde, no nome de Carlos. Posso confirmar?"
+    return c
+
+
+def test_sim_com_mais_coisa_na_frase_nao_confirma(conversa, agenda):
+    for fala in ("sim, mas só se for com o Nilo", "ok, e aceita cartão?", "pode ser que eu atrase", "ok google, que horas são",
+                 "sim, vocês têm estacionamento?", "pode ser depois do almoço?", "tá bom filha, a mãe já vai"):
+        c = na_leitura(conversa)
+        assert c.diz(fala) == "Não peguei tudo. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?", fala
+        assert agenda.todos() == [], fala
+        assert c.diz("sim").startswith("Marcado!"), fala          # depois da leitura nova, o sim limpo vale
+
+
+def test_nao_no_fim_da_frase_nega(conversa, agenda):
+    for fala in ("pode não", "claro que não", "tá bom não", "confirma não", "sim, quer dizer, não", "pode cancelar", "pode esquecer"):
+        c = na_leitura(conversa)
+        assert c.diz(fala) == "Tudo bem, não marquei. Quer mudar o dia, a hora ou o serviço?", fala
+        assert agenda.todos() == []
+
+
+def test_sim_com_o_mesmo_dado_confirma_e_com_dado_diferente_le_de_novo(conversa, agenda):
+    c = na_leitura(conversa)
+    assert c.diz("isso, sexta às quatro, pode confirmar").startswith("Marcado!")
+    c = na_leitura(conversa)
+    assert c.diz("sim, só que às cinco") == "Então fica assim: corte, sexta-feira, dia oito, às cinco da tarde, no nome de Carlos. Posso confirmar?"
+    assert c.diz("pode ser na quinta em vez de sexta?").startswith("Então fica assim: corte, amanhã, às cinco da tarde")
+    assert agenda.todos() == []
+
+
+def test_mais_tarde_e_mais_cedo_partem_do_horario_que_estava_na_conversa(conversa, agenda):
+    c = na_leitura(conversa)
+    assert c.diz("pode ser mais tarde?") == "Sexta-feira, dia oito, tenho às quatro e meia, às cinco e às cinco e meia da tarde. Qual fica melhor?"
+    assert c.diz("tem mais tarde?") == "Sexta-feira, dia oito, tenho às seis e às seis e meia da tarde. Qual fica melhor?"
+    assert c.diz("mais tarde ainda") == ("Mais tarde que isso não tenho vaga. "
+                                         "Sexta-feira, dia oito, tenho às nove da manhã, à uma e às seis e meia da tarde. Qual fica melhor?")
+    c = na_leitura(conversa)
+    assert c.diz("um pouco mais cedo") == "Sexta-feira, dia oito, tenho às duas e meia, às três e às três e meia da tarde. Qual fica melhor?"
+    assert agenda.todos() == []
+
+
+def test_outro_dia_e_outro_horario_no_meio_das_ofertas(conversa):
+    c = conversa()
+    c.diz("barba sábado")
+    assert c.diz("pode ser outro dia?") == "Para que dia?"
+    c.diz("sexta")
+    assert c.diz("outro horário") == "Tudo bem. Que horas fica melhor para você?"
+    assert c.diz("xpto") == "Não entendi a hora. Pode dizer, por exemplo, três da tarde."
+    c = conversa()
+    c.diz("barba sexta")
+    assert c.diz("xpto") == "Não entendi a hora. Pode dizer, por exemplo, nove da manhã."      # o exemplo é uma hora oferecida
+
+
+def test_a_barba_tambem_soma_com_o_corte(conversa, agenda):
+    c = na_leitura(conversa)
+    assert c.diz("isso, mas é barba também").startswith("Então fica assim: corte e barba, sexta-feira, dia oito, às quatro da tarde")
+    c = na_leitura(conversa)
+    assert c.diz("não, é só a barba").startswith("Então fica assim: barba, sexta-feira")
+    c = na_leitura(conversa)
+    assert c.diz("pode marcar também pro meu filho?").startswith("Não peguei tudo. Só para garantir: corte, sexta-feira")
+    assert agenda.todos() == []
+
+
+def test_mudar_o_nome_na_confirmacao(conversa, agenda):
+    c = na_leitura(conversa)
+    assert c.diz("pode ser no nome da minha esposa?") == "Em nome de quem?"
+    assert c.diz("Márcia").endswith("no nome de Márcia. Posso confirmar?")
+    c = na_leitura(conversa)
+    assert c.diz("certo, troca o nome pra Roberto").endswith("no nome de Roberto. Posso confirmar?")
+    assert agenda.todos() == []
+
+
+def test_quem_pede_tempo_ouve_sem_pressa(conversa, agenda):
+    for fala in ("deixa eu pensar", "combinado, eu confirmo amanhã", "tá bom, vou ver e te aviso", "espera um pouco"):
+        c = na_leitura(conversa)
+        assert c.diz(fala) == "Sem pressa. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?", fala
+    assert agenda.todos() == []
+
+
+def test_pedir_para_repetir_a_hora_so_repete(conversa):
+    c = na_leitura(conversa)
+    assert c.diz("pode repetir a hora?") == c.diz("pode repetir?") == \
+        "Então fica assim: corte, sexta-feira, dia oito, às quatro da tarde, no nome de Carlos. Posso confirmar?"
+    assert c.diz("certo, que dia você falou?").startswith("Não peguei tudo. Só para garantir: corte, sexta-feira")
+
+
+def test_quem_fala_com_outra_pessoa_nao_e_passado_para_o_nilo(conversa):
+    c = na_leitura(conversa)
+    assert c.diz("pode ser, vou falar com meu marido e retorno").startswith("Sem pressa.")
+    assert c.fim is None
+
+
+def test_cancelar_confere_se_a_fala_e_do_horario_lido(conversa, agenda):
+    agenda.marcar(SEXTA, h(16), "corte", "Carlos", EU, AGORA)
+    for fala in ("sim, o de sábado", "pode cancelar o das nove", "sim, o da barba", "pode marcar", "pode ser mais tarde?"):
+        c = conversa()
+        c.diz("quero cancelar meu horário")
+        assert c.diz(fala) == "Só para garantir. É para cancelar corte, sexta-feira, dia oito, às quatro da tarde. Posso cancelar?", fala
+        assert len(agenda.todos()) == 1, fala
+    for fala in ("sim, o de sexta às quatro", "cancela, por favor", "pode cancelar sim"):
+        c = conversa()
+        c.diz("quero cancelar meu horário")
+        assert c.diz(fala) == "Cancelado. Posso ajudar em mais alguma coisa?", fala
+        agenda.marcar(SEXTA, h(16), "corte", "Carlos", EU, AGORA)
+
+
+def test_com_dois_horarios_cancela_o_que_a_pessoa_disse(conversa, agenda):
+    agenda.marcar(SEXTA, h(16), "corte", "Carlos", EU, AGORA)
+    agenda.marcar(SABADO, h(10), "barba", "Carlos", EU, AGORA)
+    c = conversa()
+    assert c.diz("quero cancelar o de sábado") == "Achei o seu horário: barba, sábado, dia nove, às dez da manhã. Posso cancelar?"
+    assert c.diz("não") == "Tudo bem, continua marcado. Posso ajudar em mais alguma coisa?"
+    assert c.diz("quero cancelar meu horário") == "Achei o seu horário: corte, sexta-feira, dia oito, às quatro da tarde. Posso cancelar?"
+    assert c.diz("sim, mas é o de sábado") == "Achei o outro: barba, sábado, dia nove, às dez da manhã. Posso cancelar?"
+    assert c.diz("isso") == "Cancelado. Posso ajudar em mais alguma coisa?"
+    assert [x["dia"] for x in agenda.todos()] == [SEXTA]

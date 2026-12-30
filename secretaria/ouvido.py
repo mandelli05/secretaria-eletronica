@@ -39,6 +39,9 @@ _NAO_NO_FIM = re.compile("(?:" + LINGUA["nao"] + ")$")
 _ENCHE_SIM = set(LINGUA["sim_enchimento"])
 _RELATIVO = re.compile(LINGUA["relativo"])
 _RELATIVO_NAO = re.compile(LINGUA["relativo_nao"])
+_JUNTO = re.compile(LINGUA["junto"])
+_EM_VEZ = re.compile(LINGUA["em_vez"])
+_NAO_E_HORA = LINGUA["nao_e_hora"]
 _ORDINAIS = [(n, re.compile(padrao)) for n, padrao in LINGUA["ordinais"]]
 _CAMPOS = [(nome, re.compile(padrao)) for nome, padrao in LINGUA["campos"]]
 _SEM_SERVICO = re.compile(LINGUA["sem_servico"])
@@ -78,12 +81,12 @@ _DAQUI_HORAS = re.compile(r"\bdaqui a (\d{1,2}|meia) horas?\b")
 # horas: cada padrão devolve (hora, minuto, período)
 _T_RELOGIO = re.compile(r"\b(\d{1,2}):(\d{2})\b(?: (?:horas? )?(?:da|de|a) " + _PER + r"\b)?")
 _T_HORAS = re.compile(r"\b(\d{1,2}) horas?\b(?: e (meia|\d{1,2})\b)?(?: (?:da|de|a) " + _PER + r"\b)?")
-_T_AS = re.compile(r"\b(?:as|pelas|umas|pras|por volta das|por volta de|em torno das) (\d{1,2})\b(?![:/]| coisas| vezes| pessoas| opcoes)(?: e (meia|\d{1,2})\b)?(?: (?:horas? )?(?:da|de|a) " + _PER + r"\b)?")
+_T_AS = re.compile(r"\b(?:as|pelas|umas|pras|por volta das|por volta de|em torno das) (\d{1,2})\b" + _NAO_E_HORA + r"(?: e (meia|\d{1,2})\b)?(?: (?:horas? )?(?:da|de|a) " + _PER + r"\b)?")
 _T_A_UMA = re.compile(r"\ba (1)\b(?![:/]| dia| semana| mes| hora| pessoa| corte| barba| vez)(?: e (meia|\d{1,2})\b)?(?: (?:da|de) " + _PER + r"\b)?")
 _T_PERIODO = re.compile(r"\b(\d{1,2})(?: e (meia|\d{1,2}))? (?:horas? )?(?:da|de) " + _PER + r"\b")
 _T_E_MEIA = re.compile(r"\b(\d{1,2}) e (meia)\b")
 _T_MEIO_DIA = re.compile(r"\bmeio dia\b(?: e (meia)\b)?")
-_T_SOLTO = re.compile(r"\b(\d{1,2})\b(?![:/])")
+_T_SOLTO = re.compile(r"\b(\d{1,2})\b" + _NAO_E_HORA)      # "dois horários" e "duas pessoas" não são hora
 _AS_DUAS = re.compile(r"^(?:quero |pode ser |faz |vou querer )?(?:as duas|os dois)$")
 _OS_DOIS = re.compile(r"\bos 2\b")
 
@@ -107,6 +110,8 @@ class Ficha:
     nome: str | None = None
     saudou: bool = False
     relativo: str | None = None   # "mais cedo" ou "mais tarde" do que o horário que estava na conversa: cedo, tarde
+    junto: bool = False           # "a barba também", "junto": o serviço dito se soma ao que já estava pedido
+    duvida: bool = False          # "vou pensar", "espera": a pessoa pediu tempo
     sobra: list[str] = field(default_factory=list)   # junto de um sim, as palavras que o ouvido não entendeu
 
     @property
@@ -420,6 +425,8 @@ def ouvir(texto: str, hoje: str, servicos: list[dict], esperando: str | None = N
 
     f.sim = _sim_ou_nao(s)
     f.relativo = _relativo(s)
+    f.junto = _JUNTO.search(s) is not None
+    f.duvida = f.sim is not False and _DUVIDA.search(s) is not None
 
     f.servico = _servico(_SAUDACAO.sub("", limpar(texto, True)), servicos)
 
@@ -434,9 +441,11 @@ def ouvir(texto: str, hoje: str, servicos: list[dict], esperando: str | None = N
         f.servico = "completo"            # "as duas", respondendo qual serviço, não é hora
         n = _apagar(n, [(0, len(n))])
     n = _apagar(n, [m.span() for m in _OS_DOIS.finditer(n)])      # "os dois" é corte e barba, nunca duas horas
+    n = _apagar(n, [m.span() for m in _DUVIDA.finditer(n)])       # em "eu confirmo amanhã", amanhã não é o dia do horário
     datas = _datas(n, hoje)
-    if datas:
-        f.dia = datas[-1][2]
+    ditas = [d for d in datas if not _EM_VEZ.search(n[:d[0]])]    # em "quinta em vez de sexta", sexta é o dia que sai
+    if ditas:
+        f.dia = ditas[-1][2]
     n = _apagar(n, datas)
     f.desde, f.ate, trechos = _limites(n, f.periodo)
     n = _apagar(n, trechos)
@@ -463,6 +472,8 @@ def ouvir(texto: str, hoje: str, servicos: list[dict], esperando: str | None = N
 
     if f.sim is True:
         f.sobra = _sobra(s, em_algarismos, _apagar(n, horas), f, servicos)
-        if esperando == "confirmar" and not f.sobra and f.intencao in ("funcionamento", "preco", "endereco", "meu_horario"):
-            f.intencao = None     # "fechado", respondendo se pode confirmar, não é pergunta sobre o expediente
+        # "fechado", respondendo se pode confirmar, é um sim, e não pergunta sobre o expediente
+        e_o_sim = f.intencao == "funcionamento" and _SIM.search(_SIM_FRASES.sub("sim", s)).group(0) in ("fechado", "fecha", "fechou")
+        if esperando == "confirmar" and (e_o_sim or (not f.sobra and f.intencao in ("funcionamento", "preco", "endereco", "meu_horario"))):
+            f.intencao = None
     return f

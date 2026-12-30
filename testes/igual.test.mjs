@@ -53,7 +53,7 @@ test(`o atendente responde e grava igual em ${total} ligações`, () => {
   }
 });
 
-test(`depois da leitura de volta, as ${ref.sim.length} respostas do ensaio do sim gravam ou não gravam igual`, () => {
+test(`depois da leitura de volta, as ${ref.sim.length} respostas do ensaio e da prova do sim gravam ou não gravam igual`, () => {
   const EU = '+5527999990001', agora = ['2027-01-06', 600];
   for (const c of ref.sim) {
     const agenda = new Agenda(negocio), atendente = new Atendente(negocio, agenda, EU);
