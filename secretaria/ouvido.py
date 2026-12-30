@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from . import calendario as cal
@@ -35,6 +35,10 @@ _SIM_FRASES = re.compile(LINGUA["sim_frases"])
 _SIM = re.compile(LINGUA["sim"])
 _NAO = re.compile(LINGUA["nao"])
 _DUVIDA = re.compile(LINGUA["duvida"])
+_NAO_NO_FIM = re.compile("(?:" + LINGUA["nao"] + ")$")
+_ENCHE_SIM = set(LINGUA["sim_enchimento"])
+_RELATIVO = re.compile(LINGUA["relativo"])
+_RELATIVO_NAO = re.compile(LINGUA["relativo_nao"])
 _ORDINAIS = [(n, re.compile(padrao)) for n, padrao in LINGUA["ordinais"]]
 _CAMPOS = [(nome, re.compile(padrao)) for nome, padrao in LINGUA["campos"]]
 _SEM_SERVICO = re.compile(LINGUA["sem_servico"])
@@ -81,6 +85,7 @@ _T_E_MEIA = re.compile(r"\b(\d{1,2}) e (meia)\b")
 _T_MEIO_DIA = re.compile(r"\bmeio dia\b(?: e (meia)\b)?")
 _T_SOLTO = re.compile(r"\b(\d{1,2})\b(?![:/])")
 _AS_DUAS = re.compile(r"^(?:quero |pode ser |faz |vou querer )?(?:as duas|os dois)$")
+_OS_DOIS = re.compile(r"\bos 2\b")
 
 ESPERA_NUMERO_SOLTO = ("hora", "confirmar", "mudar")
 _DEPOIS_DE_UMA = {"hora", "horas", "e", "da", "de", "semana", "semanas"}
@@ -98,14 +103,16 @@ class Ficha:
     desde: int | None = None      # "depois das cinco"
     ate: int | None = None        # "até as três"
     ordinal: int | None = None    # "o primeiro", "o último" (-1)
-    campo: str | None = None      # o que a pessoa quer mudar: dia, hora, servico
+    campo: str | None = None      # o que a pessoa quer mudar: dia, hora, servico, nome
     nome: str | None = None
     saudou: bool = False
+    relativo: str | None = None   # "mais cedo" ou "mais tarde" do que o horário que estava na conversa: cedo, tarde
+    sobra: list[str] = field(default_factory=list)   # junto de um sim, as palavras que o ouvido não entendeu
 
     @property
     def tem_dado(self) -> bool:
         return any(v is not None for v in (self.servico, self.dia, self.hora, self.periodo, self.desde,
-                                           self.ate, self.ordinal, self.campo, self.nome))
+                                           self.ate, self.ordinal, self.campo, self.nome, self.relativo))
 
     @property
     def entendeu(self) -> bool:
@@ -285,6 +292,7 @@ def _sim_ou_nao(s: str) -> bool | None:
     """Vale a primeira palavra de sim ou de não. Na dúvida, não é sim.
 
     Um sim só conta no começo da fala ou em fala curta: "deixa eu ver se está certo" não confirma nada.
+    Um não depois do sim desfaz o sim: no fim da fala ele nega ("pode não", "tá bom não"); no meio, fica a dúvida.
     """
     polar = _SIM_FRASES.sub("sim", s)
     m_sim, m_nao = _SIM.search(polar), _NAO.search(polar)
@@ -292,9 +300,51 @@ def _sim_ou_nao(s: str) -> bool | None:
         return False
     if not m_sim or _DUVIDA.search(polar):
         return None
+    if m_nao:
+        return False if _NAO_NO_FIM.search(polar) else None
     palavras = polar.split(" ")
     antes = len(polar[:m_sim.start()].split(" ")) - 1
     return True if antes <= 2 or len(palavras) <= 5 else None
+
+
+def _relativo(s: str) -> str | None:
+    """"Tem mais tarde?", "um pouco mais cedo". "O mais cedo possível" e "mais tarde eu ligo" não contam."""
+    if _RELATIVO_NAO.search(s) or _DUVIDA.search(s):
+        return None
+    for m in _RELATIVO.finditer(s):
+        if not m.group(1):
+            return m.group(2)
+    return None
+
+
+def _sobra(s: str, antes: str, depois: str, f: Ficha, servicos: list[dict]) -> list[str]:
+    """As palavras que vieram junto de um sim e que o ouvido não entendeu.
+
+    Entendida é a palavra de sim, a de enchimento ("por favor", "moça"), a que virou dado (dia, hora,
+    serviço, nome) e o verbo do pedido ("pode marcar"). `antes` e `depois` são a frase em algarismos,
+    antes e depois de apagar as datas e as horas. Sobrou palavra, o atendente não trata o sim como sim.
+    """
+    conhecidas = set(_ENCHE_SIM)
+
+    def guardar(trecho: str) -> None:
+        palavras = trecho.split()
+        conhecidas.update(palavras)
+        conhecidas.update(_em_algarismos(palavras))
+
+    for padrao in (_SIM_FRASES, _SIM, _RELATIVO if f.relativo else None, *(p for _, p in _PERIODOS)):
+        for m in (padrao.finditer(s) if padrao else ()):
+            guardar(m.group(0))
+    for servico in servicos:
+        for x in servico["sinonimos"]:
+            if re.search(r"\b" + re.escape(x) + r"\b", s):
+                guardar(x)
+    if f.intencao in ("marcar", "cancelar"):
+        guardar(dict(_INTENCOES)[f.intencao].search(s).group(0))
+    if f.nome:
+        guardar(limpar(f.nome))
+        for marca in _NOME_MARCAS:
+            conhecidas.update(marca)
+    return [b for a, b in zip(antes.split(" "), depois.split(" ")) if a == b and b not in conhecidas]
 
 
 def _servico(s: str, servicos: list[dict]) -> str | None:
@@ -369,6 +419,7 @@ def ouvir(texto: str, hoje: str, servicos: list[dict], esperando: str | None = N
             break
 
     f.sim = _sim_ou_nao(s)
+    f.relativo = _relativo(s)
 
     f.servico = _servico(_SAUDACAO.sub("", limpar(texto, True)), servicos)
 
@@ -378,10 +429,11 @@ def ouvir(texto: str, hoje: str, servicos: list[dict], esperando: str | None = N
             if m.start() > ultimo:
                 ultimo, f.periodo = m.start(), nome
 
-    n = " ".join(_em_algarismos(s.split(" ")))
+    n = em_algarismos = " ".join(_em_algarismos(s.split(" ")))
     if esperando == "servico" and _AS_DUAS.match(s):
         f.servico = "completo"            # "as duas", respondendo qual serviço, não é hora
         n = _apagar(n, [(0, len(n))])
+    n = _apagar(n, [m.span() for m in _OS_DOIS.finditer(n)])      # "os dois" é corte e barba, nunca duas horas
     datas = _datas(n, hoje)
     if datas:
         f.dia = datas[-1][2]
@@ -406,4 +458,11 @@ def ouvir(texto: str, hoje: str, servicos: list[dict], esperando: str | None = N
                    or f.hora is not None or f.periodo is not None or f.desde is not None
                    or f.ate is not None or f.ordinal is not None)
     f.nome = _nome(texto, esperando, outra_coisa)
+    if f.campo == "nome" and f.nome:
+        f.campo = None            # "no nome de Pedro" já traz o nome novo: não há o que perguntar
+
+    if f.sim is True:
+        f.sobra = _sobra(s, em_algarismos, _apagar(n, horas), f, servicos)
+        if esperando == "confirmar" and not f.sobra and f.intencao in ("funcionamento", "preco", "endereco", "meu_horario"):
+            f.intencao = None     # "fechado", respondendo se pode confirmar, não é pergunta sobre o expediente
     return f

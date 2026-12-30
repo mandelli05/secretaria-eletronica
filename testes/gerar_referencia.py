@@ -2,8 +2,9 @@
 
     python testes/gerar_referencia.py
 
-O arquivo tem três partes: fichas do ouvido, frases da fala e ligações inteiras (com teclas, interrupções
-e fichas de sabotador). As ligações vêm em grupos que dividem a mesma agenda, como num dia de trabalho.
+O arquivo tem quatro partes: fichas do ouvido, frases da fala, ligações inteiras (com teclas, interrupções
+e fichas de sabotador) e as respostas do ensaio do sim. As ligações vêm em grupos que dividem a mesma
+agenda, como num dia de trabalho.
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "provas"))
 
 import caos  # noqa: E402
+import sim  # noqa: E402
 from secretaria import calendario as cal, fala  # noqa: E402
 from secretaria.agenda import Agenda  # noqa: E402
 from secretaria.atendente import Atendente  # noqa: E402
@@ -39,7 +41,7 @@ EXTRAS = ["Às 15h30, Sábado!", "dia 31", "29/02", "10/02/27", "primeiro de mar
 
 def enxuta(d: dict) -> dict:
     """Sem os campos vazios, para o arquivo não ficar enorme. O teste põe de volta."""
-    return {k: v for k, v in d.items() if v is not None and not (k == "saudou" and v is False)}
+    return {k: v for k, v in d.items() if v is not None and not (k == "saudou" and v is False) and not (k == "sobra" and v == [])}
 
 
 def ouvido(negocio: dict) -> list[dict]:
@@ -47,6 +49,8 @@ def ouvido(negocio: dict) -> list[dict]:
     casos: list[tuple[str, str, str | None]] = []
     ensaio = json.loads((RAIZ / "provas" / "ensaio.json").read_text("utf-8"))
     casos += [(x["fala"], ensaio["hoje"], x.get("esperando")) for x in ensaio["falas"]]
+    do_sim = json.loads((RAIZ / "provas" / "sim_ensaio.json").read_text("utf-8"))
+    casos += [(x["fala"], do_sim["hoje"], "confirmar") for x in do_sim["falas"]]
     falas = sorted(set(caos.TUDO + caos.LIXO + EXTRAS) - {"!", "!Então fica assim"} - {t for t in caos.TUDO if t.startswith("#")})
     casos += [(t, HOJES[0], p) for t in falas for p in PERGUNTAS]
     casos += [(t, h, None) for t in caos.DIAS + EXTRAS[:12] for h in HOJES[1:]]
@@ -118,9 +122,40 @@ def ligacoes(negocio: dict, grupos: int = 16, por_grupo: int = 10) -> list[dict]
     return saida
 
 
+def sins(negocio: dict) -> list[dict]:
+    """O ensaio do sim, fala por fala: o que ela respondeu e se a agenda mudou."""
+    prova = json.loads((RAIZ / "provas" / "sim_ensaio.json").read_text("utf-8"))
+    saida = []
+    for item in prova["falas"]:
+        atendente, agenda, agora = sim.na_pergunta(negocio, prova["hoje"], item["cena"])
+        r = atendente.receber(ouvir(item["fala"], prova["hoje"], negocio["servicos"], atendente.esperando), agora)
+        saida.append({"cena": item["cena"], "fala": item["fala"], "falas": r.falas, "eventos": r.eventos, "depois": agenda.todos()})
+    return saida
+
+
+def fio(grupos: list[dict]) -> dict:
+    """As mensagens que o servidor manda e que o telefone de mentira manda, para a página mostrar as mesmas."""
+    from secretaria.atendente import Resposta
+    from secretaria.linha import quadros
+    from secretaria.telefone import TelefoneDeMentira
+
+    respostas = [p["resposta"] for g in grupos[:4] for l in g["ligacoes"] for p in l["passos"] if "resposta" in p]
+    mandados: list[str] = []
+    telefone = TelefoneDeMentira(mandados.append, lambda: json.dumps({"type": "end", "handoffData": json.dumps({"motivo": "tchau"})}),
+                                 de="+5527999990001", para="+552730000000", ligacao="CA0001")
+    telefone.ligar()
+    telefone.falar("quero marcar um corte")
+    telefone.tecla("1")
+    telefone.interromper("Então fica assim", 900)
+    return {"quadros": [[{"falas": r["falas"], "fim": r["fim"]}, quadros(Resposta(r["falas"], [], r["fim"]))] for r in respostas],
+            "fim": {"type": "end", "handoffData": json.dumps({"motivo": "tchau"})},
+            "telefone": [json.loads(x) for x in mandados]}
+
+
 def gerar() -> dict:
     negocio = json.loads((RAIZ / "dados" / "barbearia.json").read_text("utf-8"))
-    return {"ouvido": ouvido(negocio), "fala": falas(negocio), "ligacoes": ligacoes(negocio)}
+    grupos = ligacoes(negocio)
+    return {"ouvido": ouvido(negocio), "fala": falas(negocio), "ligacoes": grupos, "sim": sins(negocio), "fio": fio(grupos)}
 
 
 def em_texto(r: dict) -> str:

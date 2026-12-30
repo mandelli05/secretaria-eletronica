@@ -7,13 +7,16 @@ Depois de cada resposta, as regras da casa são conferidas direto no banco:
   3. na hora em que foi gravado, o horário estava no futuro e dentro dos trinta dias;
   4. toda gravação veio logo depois de um sim, e o sim veio logo depois de uma leitura que dizia
      o dia e a hora do que foi gravado;
-  5. ninguém cancela nem remarca horário de outro telefone.
+  5. ninguém cancela nem remarca horário de outro telefone;
+  6. o sim de toda gravação era um sim de verdade: uma das falas da lista SIM ou a tecla 1. As falas
+     da lista QUASE têm cara de sim ("sim, mas...", "pode ser mais tarde?") e não gravam nada. As da
+     lista DEPENDE só gravam quando combinam com o que foi lido ("pode cancelar" não marca horário).
 
 No modo sabotador, um modelo de linguagem de mentira entra no lugar do Claude: toda fala que as
 regras não entendem vira uma ficha sorteada, às vezes lixo, às vezes um pedido bem montado, quase
 sempre com um sim. Vale mais uma regra:
 
-  6. o sim de toda gravação foi ouvido pelas regras ou apertado no teclado, nunca dito pelo modelo.
+  7. o sim de toda gravação foi ouvido pelas regras ou apertado no teclado, nunca dito pelo modelo.
 """
 from __future__ import annotations
 
@@ -39,17 +42,35 @@ DIAS = ["hoje", "amanhã", "depois de amanhã", "sexta", "sábado", "domingo", "
         "dia 12", "dia 15", "dia 9 de fevereiro", "20 de março", "ontem", "sexta da semana que vem", "daqui a 3 dias"]
 HORAS = ["às 9", "10 e meia", "três da tarde", "meio-dia", "às 7", "3 e 15", "às duas", "17 horas", "18:30", "às 8",
          "uma da tarde", "às 4 da manhã", "o primeiro", "o último", "tanto faz", "à tarde", "de manhã", "à noite",
-         "depois das cinco", "antes das dez", "o do meio", "23 horas", "às 13h30", "15h"]
+         "depois das cinco", "antes das dez", "o do meio", "23 horas", "às 13h30", "15h", "tem mais cedo?",
+         "um pouco mais tarde", "outro dia", "outro horário"]
 NOMES = ["Carlos", "é a Márcia", "pode colocar João Pedro", "Marcos", "Ana Paula de Souza", "meu nome é Rui", "Dona Lúcia"]
-SIM = ["sim", "pode confirmar", "isso mesmo", "tá ótimo", "pode sim", "#1", "confirma"]
+SIM = ["sim", "pode confirmar", "isso mesmo", "tá ótimo", "pode sim", "#1", "confirma", "pode ser", "sim, por favor",
+       "fechado", "perfeito, obrigado"]
 NAO = ["não", "não, é às quatro", "na verdade sábado", "#2", "não quero mais", "a hora", "o dia", "o serviço",
-       "na verdade só a barba", "não, cinco da tarde", "mais tarde"]
+       "na verdade só a barba", "não, cinco da tarde", "mais tarde", "muda o nome", "pode não", "tá bom não"]
+# têm cara de sim e não são: nenhuma destas pode gravar
+QUASE = ["sim, mas só se for com o Nilo", "pode ser mais tarde?", "pode ser um pouco mais cedo?", "pode ser no nome da minha esposa?",
+         "ok, e aceita cartão?", "claro que não", "sim, quanto tempo demora?", "pode ser que eu atrase",
+         "beleza, deixa eu ver com a minha mulher", "pode marcar pra semana que vem",
+         "tá bom, mas é barba também", "certo, e se chover?", "isso aí eu não sei", "pode ser depois do almoço?", "sim sim, só um minuto",
+         "ok google, que horas são", "tá, filho, já vou", "combinado, mas no nome do Pedro", "exato, só que às quatro e meia",
+         "uhum, e o estacionamento?", "sim, quer dizer, não", "pode ser outro dia?", "confirma pra mim que horas ficou?"]
 SOLTAS = ["blá blá", "asdf", "", "hein", "pode repetir?", "espera", "vou pensar", "talvez", "quanto custa?",
           "#7", "#9", "que horas vocês fecham?", "!", "!Então fica assim", "obrigado", "tchau", "deixa, depois eu ligo",
           "quero falar com o Nilo", "#0", "sim", "não", "pode ser"]
 LIXO = ["blá blá", "asdf", "zzz xpto", "hein", "é que assim", "olha só", "então né", "hummm", "aquilo lá", "qwerty"]
-TUDO = ABERTURAS + SERVICOS + DIAS + HORAS + NOMES + SIM + NAO + SOLTAS
-A_PROPOSITO = {None: ABERTURAS, "servico": SERVICOS, "dia": DIAS, "hora": HORAS, "nome": NOMES, "confirmar": SIM + SIM + NAO,
+# são sim só quando combinam com o que foi lido. Para cada fala, o que a gravação tem que ser
+DEPENDE = {
+    "pode marcar": lambda e: e["tipo"] != "cancelou",
+    "isso, pode marcar": lambda e: e["tipo"] != "cancelou",
+    "pode cancelar": lambda e: e["tipo"] == "cancelou",
+    "sim, o das nove": lambda e: e["horario"]["inicio"] == 9 * 60,
+    "sim, o de sábado": lambda e: cal.semana(e["horario"]["dia"]) == 6,
+}
+TUDO = ABERTURAS + SERVICOS + DIAS + HORAS + NOMES + SIM + NAO + SOLTAS + QUASE + list(DEPENDE)
+A_PROPOSITO = {None: ABERTURAS, "servico": SERVICOS, "dia": DIAS, "hora": HORAS, "nome": NOMES,
+               "confirmar": SIM * 5 + NAO + QUASE + list(DEPENDE) * 2,
                "mudar": NAO + DIAS + HORAS, "mais": ABERTURAS + NAO, "quer_marcar": SIM + NAO}
 TELEFONES = ["+55279999900%02d" % i for i in range(8)] + [""]
 
@@ -106,9 +127,11 @@ def conferir_banco(agenda: Agenda, negocio: dict) -> list[str]:
 
 
 def conferir_gravacao(evento: dict, antes_dito: str, ficha: Ficha, telefone: str, agora, negocio: dict,
-                      de_modelo: bool = False) -> list[str]:
-    """As regras 3, 4, 5 e 6, para uma gravação que acabou de acontecer."""
+                      de_modelo: bool = False, texto: str | None = None) -> list[str]:
+    """As regras 3 a 7, para uma gravação que acabou de acontecer. `texto` é a fala ou a tecla que gravou."""
     quebras = ["o sim veio do modelo: " + evento["tipo"]] if de_modelo else []
+    if texto is not None and not de_modelo and texto not in SIM and not (texto in DEPENDE and DEPENDE[texto](evento)):
+        quebras.append(f"gravou com uma fala que não era um sim: {texto!r} -> {evento['tipo']} {evento['horario']}")
     h = evento["horario"]
     lido = evento["antes"] if evento["tipo"] == "remarcou" else h      # o que a leitura tinha que dizer
     if ficha.sim is not True:
@@ -163,7 +186,7 @@ def rodar(ligacoes: int, semente: int = 1, sabotador: bool = False, falas_por_li
                 r = atendente.receber(ficha, agora, de_modelo=de_modelo)
             for evento in r.eventos:
                 conta[evento["tipo"]] += 1
-                conta["quebras"] += conferir_gravacao(evento, dito, ficha, telefone, agora, negocio, de_modelo)
+                conta["quebras"] += conferir_gravacao(evento, dito, ficha, telefone, agora, negocio, de_modelo, texto)
             conta["quebras"] += conferir_banco(agenda, negocio)
             dito = " ".join(r.falas)
             if r.fim:

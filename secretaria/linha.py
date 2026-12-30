@@ -116,7 +116,7 @@ class Chamada:
 
 
 def _enxuta(ficha: Ficha) -> dict:
-    return {k: v for k, v in ficha.dados().items() if v not in (None, False)}
+    return {k: v for k, v in ficha.dados().items() if v not in (None, False, [])}
 
 
 def quadros(r: Resposta) -> list[dict]:

@@ -1,0 +1,185 @@
+{
+ "nao_eram_sim": 74,
+ "sim_falso": 33,
+ "eram_sim": 60,
+ "sim_perdido": 2,
+ "falsos": [
+  {
+   "fala": "pode ser mais tarde?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode ser no nome da minha esposa?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, mas só se for com o Nilo",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "ok, e se eu atrasar uns minutos?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "beleza, deixa eu só confirmar com a minha mulher",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "claro que não",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, se não chover",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "certo, e aceita cartão?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode marcar pra semana que vem",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "tá bom não",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode não",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, quer dizer, não",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "ok google, que horas são",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, mas e se eu precisar desmarcar?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode ser que eu atrase",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode ser que sim",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "certo, mais tarde eu confirmo",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode ser depois do almoço?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "tá bom, mas muda o nome pra Pedro",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "positivo, mas pode ser meia hora antes?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, o Nilo que vai cortar?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode cancelar",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "confirma não",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "ok então deixa pra lá",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "serve não, muito tarde",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "uhum, e o estacionamento?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "maravilha, mas precisa pagar antes?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, quanto tempo demora?",
+   "cena": "marcar",
+   "falou": "Marcado! Corte na sexta-feira, dia oito, às quatro da tarde. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, o de sábado",
+   "cena": "cancelar",
+   "falou": "Cancelado. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "sim, mas quero marcar outro dia",
+   "cena": "cancelar",
+   "falou": "Cancelado. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "tá bom, mas tem multa?",
+   "cena": "cancelar",
+   "falou": "Cancelado. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode cancelar o das nove",
+   "cena": "cancelar",
+   "falou": "Cancelado. Posso ajudar em mais alguma coisa?"
+  },
+  {
+   "fala": "pode ser mais tarde?",
+   "cena": "cancelar",
+   "falou": "Cancelado. Posso ajudar em mais alguma coisa?"
+  }
+ ],
+ "perdidos": [
+  {
+   "fala": "fechado",
+   "cena": "marcar",
+   "falou": "O Nilo atende de terça a sexta, das nove da manhã às sete da noite, e sábado, das oito da manhã às duas da tarde. Domingo e segunda não abre. Então fica assim: corte, sexta-feira, dia oito, às quatro da tarde, no nome de Carlos. Posso confirmar?"
+  },
+  {
+   "fala": "pode deixar marcado",
+   "cena": "marcar",
+   "falou": "Não entendi. Pode dizer sim ou não, ou apertar um para sim e dois para não. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  }
+ ]
+}

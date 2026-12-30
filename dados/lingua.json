@@ -114,7 +114,7 @@
       "\\b(repete|repetir|repita|fala de novo|falar de novo|outra vez|nao entendi|nao ouvi|nao escutei|nao compreendi|pode repetir)\\b|^(como|hein|o que)$"
     ]
   ],
-  "sim_frases": "\\b(nao tem problema|sem problema|sem problemas|tudo bem|tudo certo|tudo otimo|pode sim|claro que sim|com certeza)\\b",
+  "sim_frases": "\\b(nao precisa mudar nada|nao precisa mudar|nao muda nada|nao tem problema|sem problema|sem problemas|tudo bem|tudo certo|tudo otimo|pode sim|claro que sim|com certeza)\\b",
   "sim": "\\b(sim|isso|claro|certo|certinho|correto|exato|exatamente|positivo|perfeito|fechado|fechou|combinado|beleza|blz|ok|okay|uhum|aham|otimo|maravilha|serve|confirmo|confirma|confirmado|bora|ta bom|ta otimo|ta certo|esta bom|esta certo|esta otimo|manda ver)\\b|\\bpode\\b(?! (deixar|esperar|mudar|trocar|tirar|esquecer|repetir|falar|me|passar|colocar|por|botar|dizer))",
   "nao": "\\b(nao|nunca|negativo|errado|nenhum|nenhuma|nada disso|esquece|deixa pra la|deixa quieto|de jeito nenhum|nem pensar)\\b",
   "duvida": "\\b(depois eu|depois confirmo|depois ligo|depois vejo|depois marco|vou pensar|vou ver|deixa eu (ver|pensar|olhar)|preciso (ver|pensar|olhar)|nao sei|talvez|espera|pera|perai|pera ai|um momento|um minuto|um instante|calma)\\b",
@@ -148,6 +148,10 @@
     [
       "servico",
       "\\b(o servico|outro servico|de servico)\\b"
+    ],
+    [
+      "nome",
+      "\\b(o nome|no nome|outro nome|de nome)\\b"
     ]
   ],
   "sem_servico": "\\bsem (a |o )?(barba|corte|cabelo)\\b|\\bnao (e |eh |quero |precisa |precisa d[ao] |vou querer |o |a )*(barba|corte|cabelo)\\b|\\b(barba|corte|cabelo) (nao|nao precisa|nao quero)( ,|$)",
@@ -205,6 +209,18 @@
       "em",
       "nome",
       "da"
+    ],
+    [
+      "nome",
+      "pra"
+    ],
+    [
+      "nome",
+      "para"
+    ],
+    [
+      "nome",
+      "pro"
     ]
   ],
   "nome_enchimento": [
@@ -300,5 +316,71 @@
     "das",
     "dos"
   ],
-  "so_servico": "\\b(so|somente|apenas) (o |a |de |um |uma )?(barba|corte|cabelo)\\b"
+  "so_servico": "\\b(so|somente|apenas) (o |a |de |um |uma )?(barba|corte|cabelo)\\b",
+  "sim_enchimento": [
+    "por",
+    "favor",
+    "obrigado",
+    "obrigada",
+    "brigado",
+    "brigada",
+    "valeu",
+    "muito",
+    "moca",
+    "moco",
+    "senhora",
+    "senhor",
+    "querida",
+    "querido",
+    "amigo",
+    "amiga",
+    "chefe",
+    "e",
+    "ta",
+    "esta",
+    "ser",
+    "pode",
+    "sim",
+    "isso",
+    "ai",
+    "entao",
+    "mesmo",
+    "assim",
+    "ja",
+    "pra",
+    "para",
+    "mim",
+    "eu",
+    "quero",
+    "confirmar",
+    "esse",
+    "essa",
+    "horario",
+    "hora",
+    "dia",
+    "desse",
+    "jeito",
+    "a",
+    "o",
+    "os",
+    "as",
+    "de",
+    "do",
+    "da",
+    "no",
+    "na",
+    "em",
+    "das",
+    "dos",
+    "nas",
+    "nos",
+    "pela",
+    "pelo",
+    "pelas",
+    "pelos",
+    "ao",
+    "aos"
+  ],
+  "relativo": "(?:^| )(o )?(?:um pouco |um pouquinho |bem )?mais (tarde|cedo)\\b(?! possivel| que )",
+  "relativo_nao": "\\b(ligo|ligar|liga|retorno|retornar|volto|confirmo|vejo|falo|aviso)\\b"
 }

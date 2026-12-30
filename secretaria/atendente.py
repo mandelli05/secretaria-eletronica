@@ -39,6 +39,7 @@ class Atendente:
         self.chave_da_leitura = ""
         self._serviu = True
         self._informou: str | None = None
+        self._quase_sim = False               # veio um sim com mais coisa na frase: não vale como sim
         self._zerar()
 
     def _zerar(self) -> None:
@@ -52,6 +53,7 @@ class Atendente:
         self.alvo: dict | None = None         # o horário que vai ser remarcado ou cancelado
         self.ofertas: list[int] = []
         self.proposta: str | None = None      # marcar, remarcar ou cancelar: o que está esperando o sim
+        self._relativo: str | None = None     # acabou de pedir "mais cedo" ou "mais tarde"
 
     def estado(self) -> dict:
         return {"fluxo": self.fluxo, "servico": self.servico, "dia": self.dia, "hora": self.hora,
@@ -85,6 +87,13 @@ class Atendente:
             # Um modelo pode corrigir dia, hora ou serviço, e a leitura recomeça. Confirmar, não.
             f.sim = None if f.sim is True else f.sim
             f.intencao = None if f.intencao in ("cancelar", "marcar") else f.intencao
+        # "Sim, mas...": veio mais coisa na frase e o ouvido não entendeu, ou veio um pedido solto ("depois do almoço?").
+        # Na dúvida, não é sim: os dados da fala ainda valem, o sim não.
+        self._quase_sim = self.esperando == "confirmar" and f.sim is True and (
+            bool(f.sobra) or (f.periodo is not None and f.hora is None) or f.desde is not None or f.ate is not None
+            or f.ordinal is not None)
+        if self._quase_sim:
+            f.sim = None
         r = Resposta()
         if f.intencao == "pessoa":
             return self._passar(r, "Vou passar para o " + self.quem + ". Um instante.")
@@ -95,7 +104,7 @@ class Atendente:
         if f.entendeu:
             self._decidir(f, r)
         else:
-            self._tropeco(r)
+            self._tropeco(r, "Não peguei tudo." if self._quase_sim else None)
         if self._serviu:
             self.tropecos = 0
         return self._guardar(r)
@@ -121,8 +130,10 @@ class Atendente:
             dia=dia, hora=inteiro(f.hora, 0, 1439),
             periodo=f.periodo if f.periodo in ("manha", "tarde", "noite") else None,
             desde=inteiro(f.desde, 0, 1439), ate=inteiro(f.ate, 0, 1439), ordinal=inteiro(f.ordinal, -1, 9),
-            campo=f.campo if f.campo in ("dia", "hora", "servico") else None,
-            nome=nome or None, saudou=f.saudou is True)
+            campo=f.campo if f.campo in ("dia", "hora", "servico", "nome") else None,
+            nome=nome or None, saudou=f.saudou is True,
+            relativo=f.relativo if f.relativo in ("cedo", "tarde") else None,
+            sobra=[x for x in f.sobra if isinstance(x, str)][:20] if isinstance(f.sobra, list) else [])
 
     # ------------------------------------------------------------------ a decisão de cada fala
 
@@ -138,7 +149,7 @@ class Atendente:
         if f.intencao == "cancelar":
             if self.fluxo:
                 return self._desistir(r)
-            return self._propor_cancelar(r)
+            return self._propor_cancelar(r, f)
         if f.intencao == "remarcar":
             if self.fluxo:
                 return self._no_mudar(f, r)
@@ -173,7 +184,10 @@ class Atendente:
         e = self.esperando
         if e == "hora" and f.sim is True and len(self.ofertas) > 1:
             self._tropeco(r, "Qual deles: " + fala.lista_de_horas(self.ofertas, " ou ") + "?")
-        elif e == "hora" and f.sim is False:
+        elif e == "hora" and f.campo == "dia":             # "pode ser outro dia?", no meio das ofertas
+            self.dia, self.hora, self.ofertas = None, None, []
+            self._andar(r)
+        elif e == "hora" and (f.sim is False or f.campo == "hora"):
             self.ofertas = []
             r.falas.append("Tudo bem. Que horas fica melhor para você?")
         elif e in ("servico", "dia", "hora", "nome"):
@@ -213,7 +227,8 @@ class Atendente:
         else:
             meus = self.agenda.do_telefone(self.telefone, self.agora)
             if not meus:
-                r.falas.append("Não achei horário marcado neste número.")
+                if self.esperando != "confirmar":     # no meio da leitura, "que horas ficou?" só pede para ler de novo
+                    r.falas.append("Não achei horário marcado neste número.")
             else:
                 marcado = " marcada para " if self.servicos[meus[0]["servico"]]["artigo"] == "a" else " marcado para "
                 r.falas.append("Você tem " + self._servico_dia_hora(meus[0], marcado) + ".")
@@ -244,7 +259,16 @@ class Atendente:
             self.servico, mudou = f.servico, True
         if f.dia and f.dia != self.dia:
             self.dia, self.ofertas, mudou = f.dia, [], True
-        if f.periodo and f.hora is None:
+        base = None                         # "tem mais tarde?": mais tarde do que a hora que estava na conversa
+        if f.relativo and f.hora is None:
+            base = self.hora if self.hora is not None else (
+                (max if f.relativo == "tarde" else min)(self.ofertas) if self.ofertas else None)
+        if base is not None:
+            grade = self.negocio["grade_min"]
+            self.periodo = None
+            self.desde, self.ate = (base + grade, None) if f.relativo == "tarde" else (None, base - grade)
+            self.hora, self.ofertas, self._relativo, mudou = None, [], f.relativo, True
+        elif f.periodo and f.hora is None:
             self.periodo = f.periodo
             if self.hora is not None and not self._cabe(self.hora):
                 self.hora, mudou = None, True
@@ -325,14 +349,19 @@ class Atendente:
     def _oferecer(self, r: Resposta, livres: list[int]) -> None:
         hoje = self.agora[0]
         cabem = [h for h in livres if self._cabe(h)]
+        relativo, self._relativo = self._relativo, None
         if not cabem:
-            if self.periodo == "noite":
+            if relativo:
+                r.falas.append(("Mais tarde" if relativo == "tarde" else "Mais cedo") + " que isso não tenho vaga "
+                               + fala.dia(self.dia, hoje, True) + ".")
+            elif self.periodo == "noite":
                 r.falas.append("À noite a barbearia não abre.")
             else:
                 r.falas.append("Nesse horário não tenho vaga " + fala.dia(self.dia, hoje, True) + ".")
-            self.periodo = self.desde = self.ate = None
+            self.periodo = self.desde = self.ate = relativo = None
             cabem = livres
-        self.ofertas = self._tres(cabem)
+        # quem pediu mais tarde ou mais cedo quer os horários mais perto do que estava na conversa
+        self.ofertas = cabem[:3] if relativo == "tarde" else cabem[-3:] if relativo == "cedo" else self._tres(cabem)
         quando = fala.maiuscula(fala.dia(self.dia, hoje))
         if len(self.ofertas) == 1:
             r.falas.append(quando + ", só tenho " + fala.as_hora(self.ofertas[0]) + ". Serve?")
@@ -417,8 +446,10 @@ class Atendente:
 
     # ------------------------------------------------------------------ cancelar
 
-    def _propor_cancelar(self, r: Resposta) -> None:
+    def _propor_cancelar(self, r: Resposta, f: Ficha | None = None) -> None:
         meus = [self.alvo] if self.proposta == "cancelar" and self.alvo else self.agenda.do_telefone(self.telefone, self.agora)
+        if f and len(meus) > 1:               # "quero cancelar o de sábado": entre os horários do telefone, o que bate
+            meus = [h for h in meus if self._e_esse(h, f)] or meus
         if not meus:
             r.falas.append("Não achei horário marcado neste número.")
             r.falas.append("Posso ajudar em mais alguma coisa?")
@@ -435,6 +466,7 @@ class Atendente:
     def _na_confirmacao(self, f: Ficha, r: Resposta) -> None:
         if f.intencao == "despedida" and f.sim is not True and not f.tem_dado:
             return self._tchau(r)
+        quase = "Não peguei tudo." if self._quase_sim else None
         if self.proposta == "cancelar":
             if f.intencao == "remarcar":
                 self.proposta = None
@@ -444,25 +476,42 @@ class Atendente:
                 r.falas.append("Tudo bem, continua marcado.")
                 r.falas.append("Posso ajudar em mais alguma coisa?")
                 self.esperando = "mais"
+            elif not self._e_esse(self.alvo, f):      # "sim, o de sábado", e o horário lido era o de sexta
+                outro = [h for h in self.agenda.do_telefone(self.telefone, self.agora)
+                         if h["id"] != self.alvo["id"] and self._e_esse(h, f)]
+                if len(outro) == 1 and not self._quase_sim:
+                    self.alvo = outro[0]
+                    r.falas.append("Achei o outro: " + self._servico_dia_hora(self.alvo) + ".")
+                    r.falas.append("Posso cancelar?")
+                    self.ouviu_tudo, self.chave_da_leitura = True, fala.hora(self.alvo["inicio"])
+                else:
+                    self._tropeco(r, "Só para garantir.")
             elif f.sim is True:
                 self._se_ouviu(r)
             elif f.intencao == "cancelar":      # "cancela" ainda não é um sim: lê de novo e pergunta
                 self._tropeco(r, "Só para garantir.")
             else:
-                self._tropeco(r)
+                self._tropeco(r, quase)
             return
         if self._absorver(f):
             return self._andar(r)
         if f.intencao == "remarcar" or f.campo:
             return self._no_mudar(f, r)
-        if f.sim is True:
-            return self._se_ouviu(r)
-        if f.sim is False or f.intencao == "cancelar":
+        if f.sim is False or f.intencao == "cancelar":      # antes do sim: "pode cancelar" não confirma
             r.falas.append("Tudo bem, não " + ("mexi" if self.fluxo == "remarcar" else "marquei") + ".")
             r.falas.append("Quer mudar o dia, a hora ou o serviço?" if self.fluxo == "marcar" else "Quer outro dia ou outra hora?")
             self.esperando, self.proposta = "mudar", None
             return
-        self._tropeco(r)
+        if f.sim is True:
+            return self._se_ouviu(r)
+        self._tropeco(r, quase)
+
+    def _e_esse(self, h: dict, f: Ficha) -> bool:
+        """A fala combina com este horário já marcado? Dia, hora ou serviço diferente, ou pedido de outra coisa, não combina."""
+        do_periodo = {"manha": h["inicio"] < 12 * 60, "tarde": h["inicio"] >= 12 * 60, "noite": h["inicio"] >= 18 * 60}
+        return (f.dia in (None, h["dia"]) and f.hora in (None, h["inicio"]) and f.servico in (None, h["servico"])
+                and do_periodo.get(f.periodo, True) and f.relativo is None and f.campo is None and f.ordinal is None
+                and f.desde is None and f.ate is None and f.intencao != "marcar")
 
     def _se_ouviu(self, r: Resposta) -> None:
         if self.ouviu_tudo:
@@ -486,6 +535,9 @@ class Atendente:
                 self.hora = None
             elif f.campo == "servico" and self.fluxo == "marcar":
                 self.servico = None
+            elif f.campo == "nome" and self.fluxo == "marcar":
+                self.nome = None
+                return self._perguntar(r, "nome", "Em nome de quem?")
             else:
                 r.falas.append("O que você quer mudar: o dia, a hora ou o serviço?" if self.fluxo == "marcar"
                                else "Você quer outro dia ou outra hora?")
@@ -579,8 +631,8 @@ class Atendente:
             return "Não entendi o serviço. Pode ser " + self._lista_de_servicos() + "."
         if e == "dia":
             return "Não entendi o dia. Pode dizer, por exemplo, amanhã ou sexta-feira."
-        if e == "hora":
-            return "Não entendi a hora. Pode dizer, por exemplo, três da tarde."
+        if e == "hora":                                     # o exemplo é uma hora que ela acabou de oferecer
+            return "Não entendi a hora. Pode dizer, por exemplo, " + (fala.hora(self.ofertas[0]) if self.ofertas else "três da tarde") + "."
         if e == "nome":
             return "Não entendi o nome. Pode repetir só o primeiro nome?"
         if e == "confirmar":

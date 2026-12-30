@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { Agenda } from '../js/agenda.js';
 import { Atendente } from '../js/atendente.js';
 import * as fala from '../js/fala.js';
+import * as linha from '../js/linha.js';
 import { criarOuvido, fichaVazia } from '../js/ouvido.js';
 
 const ler = (caminho) => JSON.parse(readFileSync(new URL('../' + caminho, import.meta.url), 'utf8'));
@@ -50,4 +51,24 @@ test(`o atendente responde e grava igual em ${total} ligações`, () => {
     }
     assert.deepEqual(agenda.todos(), grupo.depois, `agenda do grupo ${g}`);
   }
+});
+
+test(`depois da leitura de volta, as ${ref.sim.length} respostas do ensaio do sim gravam ou não gravam igual`, () => {
+  const EU = '+5527999990001', agora = ['2027-01-06', 600];
+  for (const c of ref.sim) {
+    const agenda = new Agenda(negocio), atendente = new Atendente(negocio, agenda, EU);
+    const dizer = (texto) => atendente.receber(ouvir(texto, agora[0], negocio.servicos, atendente.esperando), agora);
+    atendente.abrir(agora);
+    if (c.cena === 'cancelar') { agenda.marcar('2027-01-08', 16 * 60, 'corte', 'Carlos', EU, agora); dizer('quero cancelar meu horário'); }
+    else { dizer('quero marcar um corte sexta às quatro da tarde'); dizer('Carlos'); }
+    const r = dizer(c.fala);
+    assert.deepEqual({ falas: r.falas, eventos: r.eventos, depois: agenda.todos() }, { falas: c.falas, eventos: c.eventos, depois: c.depois }, `${c.cena}: ${JSON.stringify(c.fala)}`);
+  }
+});
+
+test('a página mostra no fio as mesmas mensagens que o servidor e o telefone de mentira trocam', () => {
+  for (const [r, quadros] of ref.fio.quadros) assert.deepEqual(linha.quadros(r), quadros);
+  assert.deepEqual(linha.fim('tchau'), ref.fio.fim);
+  assert.deepEqual([linha.setup('+5527999990001', '+552730000000', 'CA0001'), linha.prompt('quero marcar um corte'), linha.dtmf('1'),
+    linha.interrupt('Então fica assim', 900)], ref.fio.telefone);
 });
