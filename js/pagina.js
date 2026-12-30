@@ -5,7 +5,7 @@ import { Atendente } from './atendente.js';
 import * as cal from './calendario.js';
 import * as fala from './fala.js';
 import * as linha from './linha.js';
-import { criarOuvido, entendeu } from './ouvido.js';
+import { criarOuvido, entendeu, fichaVazia } from './ouvido.js';
 
 const $ = (s) => document.querySelector(s), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -78,6 +78,8 @@ const sintese = window.speechSynthesis;
 let vozes = [], falando = null;
 const pegarVozes = () => { vozes = sintese ? sintese.getVoices().filter((v) => /^pt[-_]BR/i.test(v.lang)) : []; };
 pegarVozes(); sintese?.addEventListener?.('voiceschanged', pegarVozes);
+/* com a voz ligada, o leitor de tela não repete a fala por cima dela */
+const anunciar = () => $('#diz').setAttribute('aria-live', comVoz && sintese ? 'off' : 'polite');
 
 /* fala as frases uma por vez, como o servidor manda. `depois` roda quando a última termina */
 function dizer(frases, depois) {
@@ -86,8 +88,15 @@ function dizer(frases, depois) {
   estado('falando', 'Ela está falando');
   const u = { frases, ditas: 0, ate: 0, inicio: performance.now(), muda: !sintese || !comVoz };
   falando = u;
-  const acabou = u.acabou = () => { if (falando !== u) return; clearTimeout(u.limite); falando = null; depois(); };
-  if (u.muda) { u.limite = setTimeout(acabou, calmo ? 0 : Math.min(1600, 350 + 14 * texto.length)); return; }
+  const comeco = performance.now(), leitura = calmo ? 0 : Math.min(1600, 350 + 14 * texto.length); // o tempo de bater o olho na legenda
+  const acabou = u.acabou = () => {
+    if (falando !== u) return;
+    clearTimeout(u.limite);
+    const falta = leitura - (performance.now() - comeco); // a voz "terminou" depressa demais: o navegador não falou nada
+    if (falta > 0 && !u.esperou) { u.esperou = true; u.limite = setTimeout(acabou, falta); return; }
+    falando = null; depois();
+  };
+  if (u.muda) { u.esperou = true; u.limite = setTimeout(acabou, leitura); return; }
   const proxima = () => {
     if (falando !== u) return;
     clearTimeout(u.limite);
@@ -173,8 +182,10 @@ function ouviu(texto) {
   calar(false); pararDeOuvir();
   const o = $('#ouviu'); o.hidden = false; o.classList.remove('ouvindo'); o.textContent = `Você disse: “${texto}”`;
   const [hoje] = agora(), pergunta = atendente.esperando, ficha = ouvir(texto, hoje, negocio.servicos, pergunta);
-  noFio('de', linha.prompt(texto)); mostrarFicha(`“${texto}”`, ficha, hoje);
-  responder(atendente.receber(ficha, agora()));
+  noFio('de', linha.prompt(texto));
+  const r = atendente.receber(ficha, agora());
+  mostrarFicha(`“${texto}”`, ficha, hoje, pergunta === 'confirmar' && ficha.sim === true ? { valeu: !atendente.quaseSim && r.eventos.length > 0, quase: atendente.quaseSim } : null);
+  responder(r);
 }
 
 function tecla(digito) {
@@ -182,7 +193,7 @@ function tecla(digito) {
   calar(false); pararDeOuvir();
   const o = $('#ouviu'); o.hidden = false; o.classList.remove('ouvindo'); o.textContent = `Você apertou ${digito}.`;
   noFio('de', linha.dtmf(digito));
-  mostrarFicha(`a tecla ${digito}`, { intencao: digito === '0' ? 'pessoa' : null, sim: digito === '1' ? true : digito === '2' ? false : null }, agora()[0]);
+  mostrarFicha(`a tecla ${digito}`, { intencao: digito === '0' ? 'pessoa' : null, sim: digito === '1' ? true : digito === '2' ? false : null }, agora()[0], null);
   responder(atendente.tecla(digito, agora()));
 }
 
@@ -230,9 +241,9 @@ function sugerir(pergunta) {
     abertura: ['Quero marcar um corte amanhã de manhã', 'Tem horário sábado às dez?', meu ? 'Quero cancelar meu horário' : 'Quanto custa a barba?', 'Quero falar com o Nilo'],
     servico: ['Corte', 'Só a barba', 'Os dois'],
     dia: ['Amanhã', 'Sexta', 'Sábado de manhã'],
-    hora: ['O primeiro', 'Às três da tarde', 'Depois das cinco'],
+    hora: ['O primeiro', 'Tem mais tarde?', 'Pode ser outro dia?'],
     nome: ['Carlos', 'É a Márcia'],
-    confirmar: cancelando ? ['Sim, pode cancelar', 'Não, deixa como está'] : ['Sim', 'Não, é às quatro', 'Deixa eu pensar'],
+    confirmar: cancelando ? ['Sim, pode cancelar', 'Não, deixa como está'] : ['Sim', 'Pode ser mais tarde?', 'Sim, mas aceita cartão?', 'Deixa eu pensar'],
     mudar: ['A hora', 'O dia', 'Não quero mais'],
     mais: ['Não, obrigado', meu ? 'Quero remarcar meu horário' : 'Quero marcar um corte sábado', 'Que horas vocês fecham?'],
     quer_marcar: ['Sim', 'Não, obrigado'],
@@ -249,7 +260,7 @@ function mostrarAgenda(dia, novo = null) {
   $('#quando').textContent = quando(dia, hoje);
   $('#antes').disabled = longe <= 0; $('#depois').disabled = longe >= negocio.horizonte_dias;
   const linhas = [];
-  if (!aberto) linhas.push(cria('li', { className: 'fechado', textContent: 'Fechado. O Nilo atende de terça a sábado.' }));
+  if (!aberto) linhas.push(cria('li', { className: 'fechado', textContent: agenda.feriado(dia) ? 'Feriado. A barbearia não abre.' : 'Fechado. O Nilo atende de terça a sábado.' }));
   else {
     const doDia = agenda.doDia(dia), pausas = (negocio.pausas[cal.chave(dia)] || []).map(([a, b]) => [cal.minutos(a), cal.minutos(b)]);
     for (let m = aberto[0]; m < aberto[1]; m += negocio.grade_min) {
@@ -282,19 +293,25 @@ function emPalavras(f, hoje) {
   if (f.servico) linhas.push(['Serviço', agenda.servicos.get(f.servico)?.nome || f.servico]);
   if (f.dia) linhas.push(['Dia', hoje ? `${fala.dia(f.dia, hoje)} (${ddmm(f.dia)})` : f.dia.split('-').reverse().slice(0, 2).join('/')]);
   if (f.hora !== null && f.hora !== undefined) linhas.push(['Hora', typeof f.hora === 'number' ? hhmm(f.hora) : f.hora]);
-  if (f.periodo) linhas.push(['Parte do dia', PERIODO[f.periodo]]);
+  if (f.periodo && !f.relativo) linhas.push(['Parte do dia', PERIODO[f.periodo]]);
   if (f.desde !== null && f.desde !== undefined) linhas.push(['A partir de', typeof f.desde === 'number' ? hhmm(f.desde) : f.desde]);
   if (f.ate !== null && f.ate !== undefined) linhas.push(['Até', typeof f.ate === 'number' ? hhmm(f.ate) : f.ate]);
+  if (f.relativo) linhas.push(['Pediu', f.relativo === 'tarde' ? 'mais tarde do que estava na conversa' : 'mais cedo do que estava na conversa']);
   if (f.ordinal) linhas.push(['Da oferta', ORDEM[f.ordinal] || String(f.ordinal)]);
-  if (f.campo) linhas.push(['Quer mudar', { dia: 'o dia', hora: 'a hora', servico: 'o serviço' }[f.campo]]);
+  if (f.campo) linhas.push(['Quer mudar', { dia: 'o dia', hora: 'a hora', servico: 'o serviço', nome: 'o nome' }[f.campo]]);
   if (f.nome) linhas.push(['Nome', f.nome]);
+  if (f.junto && f.servico) linhas.push(['Somar', 'ao serviço que já estava pedido']);
+  if (f.duvida) linhas.push(['Pediu tempo', 'sim']);
   return linhas;
 }
 
-function mostrarFicha(dito, ficha, hoje) {
-  const cheia = { intencao: null, sim: null, servico: null, dia: null, hora: null, periodo: null, desde: null, ate: null, ordinal: null, campo: null, nome: null, saudou: false, ...ficha };
+/* `sim` só vem quando a fala respondeu "posso confirmar?" com um sim: diz se esse sim valeu */
+function mostrarFicha(dito, ficha, hoje, sim) {
+  const cheia = { ...fichaVazia(), ...ficha };
   const linhas = [['Você disse', dito], ...emPalavras(cheia, hoje)];
-  if (!entendeu(cheia)) linhas.push(['Entendeu', 'Nada. Ela vai pedir de novo.']);
+  if (sim && cheia.sobra.length) linhas.push(['Sobrou na frase', cheia.sobra.map((p) => `“${p}”`).join(', ')]);
+  if (sim) linhas.push(['O sim valeu?', sim.valeu ? 'Sim. Não sobrou nada na frase, e ela gravou.' : sim.quase ? 'Não. Veio mais coisa junto do sim.' : 'Ainda não. Ela vai ler de novo.']);
+  if (!entendeu(cheia) && !cheia.duvida) linhas.push(['Entendeu', 'Nada. Ela vai pedir de novo.']);
   else if (linhas.length === 1) linhas.push(['Entendeu', 'Só um cumprimento.']);
   $('#ficha').replaceChildren(...linhas.map(([t, d]) => cria('div', {}, cria('dt', { textContent: t }), cria('dd', { textContent: d }))));
 }
@@ -312,18 +329,25 @@ const mil = (n) => n.toLocaleString('pt-BR');
 async function prova() {
   const r = await fetch('provas/resultado.json').then((x) => (x.ok ? x.json() : null)).catch(() => null);
   if (!r) { $('.prova').hidden = true; return; }
-  const f = r.falas, pct = Math.round(100 * f.primeira / f.total), frase = (d) => emPalavras(d, null).map(([t, v]) => `${t.toLowerCase()}: ${v}`).join('; ') || 'nada';
+  const f = r.falas, s = r.sim, frase = (d) => emPalavras({ ...fichaVazia(), ...d }, null).map(([t, v]) => `${t.toLowerCase()}: ${v}`).join('; ') || 'nada';
   const erro = (e) => `<li><b>“${e.fala}”</b><span>${e.esperando ? 'Respondendo “' + PERGUNTA[e.esperando] + '”. ' : ''}Era ${frase(e.certo)}. Ela entendeu ${frase(e.disse)}.</span></li>`;
-  const gravacoes = (x) => x.marcou + x.remarcou + x.cancelou;
+  const barra = (titulo, a, n) => `<div class="barra"><span><b>${titulo}</b><b>${a} de ${n}</b></span><i style="--v:${Math.round(100 * a / n)}"></i></div>`;
+  const gravacoes = (x) => x.marcou + x.remarcou + x.cancelou, aspas = (lista) => lista.map((x) => `“${x}”`).join(', ');
+  const exemplos = ['claro que não', 'pode ser mais tarde?', 'ok google, que horas são'].filter((x) => s.antes.falsos.includes(x));
   $('#prova').innerHTML = `
+    <h3>A prova das falas</h3>
     <p>São ${f.total} falas do jeito que se fala ao telefone, escritas depois que as regras do ouvido estavam prontas e corrigidas uma vez só. Uma ficha só conta como certa se a intenção, o serviço, o dia, a hora e o nome saírem todos iguais ao gabarito.</p>
-    <div class="barra"><span><b>Fichas certas na primeira correção</b><b>${f.primeira} de ${f.total}</b></span><i style="--v:${pct}"></i></div>
+    ${barra('Fichas certas na primeira correção', f.primeira, f.total)}
     <table class="tabela">${Object.entries(f.por_pergunta).map(([k, [a, n]]) => `<tr><td>${PERGUNTA[k]}</td><td>${a} de ${n}</td></tr>`).join('')}</table>
-    <p>A prova mostrou um defeito de verdade: “uma coisa” virava uma hora da tarde. Só esse foi consertado, e hoje são ${f.depois} de ${f.total}. O número que vale é o primeiro, porque depois dele as regras já tinham visto as falas.</p>
+    <p>Os defeitos que a prova mostrou foram consertados depois, e hoje são ${f.depois} de ${f.total}. O número que vale é o primeiro, porque depois dele as regras já tinham visto as falas.</p>
     <p>As falas foram escritas por quem fez as regras, e em texto. Numa ligação de verdade ainda entra o erro de quem transcreve a voz, e esse a prova não mede.</p>
-    <h3>Onde ela errou</h3>
-    <ul class="erros">${f.erros.slice(0, 4).map(erro).join('')}</ul>
-    ${f.erros.length > 4 ? `<details><summary>Ver as outras ${f.erros.length - 4} falas erradas</summary><ul class="erros">${f.erros.slice(4).map(erro).join('')}</ul></details>` : ''}
+    <details><summary>Ver as ${f.erros.length} falas que ela errou</summary><ul class="erros">${f.erros.map(erro).join('')}</ul></details>
+    <h3>A prova do sim</h3>
+    <p>O erro mais caro de quem grava numa agenda é ouvir sim onde não tinha. A primeira regra aceitava qualquer fala que começasse com palavra de sim. Num ensaio com ${s.antes.nao_eram_sim} respostas que parecem sim e não são, ela gravou em ${s.antes.sim_falso}: ${aspas(exemplos)}.</p>
+    <p>A regra foi refeita: o sim só grava se não sobrar na frase nenhuma palavra que o ouvido não entendeu. Com ela pronta, vieram ${s.primeira.nao_eram_sim + s.primeira.eram_sim} respostas novas, corrigidas uma vez só.</p>
+    ${barra('Gravou sem ter ouvido um sim', s.primeira.sim_falso, s.primeira.nao_eram_sim)}
+    ${barra('Era sim, e ela pediu de novo', s.primeira.sim_perdido, s.primeira.eram_sim)}
+    <p>O segundo número é o preço da cautela: uma pergunta a mais. Depois da correção entraram as palavras de sim que faltavam, como ${s.primeira.perdidos.filter((x) => !s.depois.perdidos.includes(x)).slice(2, 4).map((x) => `“${x}”`).join(' e ')}, e hoje ela pede de novo em ${s.depois.sim_perdido} de ${s.depois.eram_sim}. O primeiro número continua em ${s.depois.sim_falso} de ${s.depois.nao_eram_sim}.</p>
     <h3>O caos e o sabotador</h3>
     <p>Entender errado é esperado. Gravar errado, não. Para conferir, um programa sorteia ligações com gente que muda de ideia, fala qualquer coisa e aperta tecla errada, e olha a agenda depois de cada resposta.</p>
     <ul class="numeros">
@@ -343,13 +367,13 @@ $('#antes').addEventListener('click', () => mostrarAgenda(cal.somar(diaNaTela, -
 $('#depois').addEventListener('click', () => mostrarAgenda(cal.somar(diaNaTela, 1)));
 $('#som').addEventListener('click', (e) => {
   comVoz = !comVoz; e.currentTarget.setAttribute('aria-pressed', comVoz); e.currentTarget.textContent = comVoz ? 'Voz ligada' : 'Voz desligada';
-  $('#diz').setAttribute('aria-live', comVoz && sintese ? 'off' : 'polite');
+  anunciar();
   if (!comVoz && falando && !falando.muda) { const u = falando; sintese.cancel(); clearTimeout(u.limite); u.som = null; u.muda = true; u.limite = setTimeout(u.acabou, 300); }
 });
 $('#copiar').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText($('#comandos').textContent); e.currentTarget.textContent = 'Copiado'; } catch { e.currentTarget.textContent = 'Selecione e copie o texto acima'; }
 });
-$('#diz').setAttribute('aria-live', sintese ? 'off' : 'polite');
+anunciar();
 if (!Ouvido) { $('#microfone').classList.add('sem-ouvido'); $('#vez').classList.add('so-escrita'); $('#dica').textContent = 'Seu navegador não ouve voz. Escreva o que você falaria'; }
 
 Promise.all(['dados/barbearia.json', 'dados/lingua.json'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); }))).then(([n, lingua]) => {

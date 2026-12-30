@@ -108,14 +108,14 @@
       </div>
       <div class="fio">
         <h3>O que passa pelo fio</h3>
-        <p>Estas são as mensagens do ConversationRelay, o protocolo de voz da Twilio. No telefone de verdade, quem manda as da esquerda é a operadora.</p>
+        <p>Estas são as mensagens do ConversationRelay, o protocolo de voz da Twilio. No telefone de verdade, as da operadora chegam da Twilio e as da secretária saem do servidor.</p>
         <ol id="fio" class="quadros" tabindex="0" aria-label="Mensagens trocadas nesta ligação"><li class="vazio">A ligação ainda não começou.</li></ol>
       </div>
     </div>
   </section>
 
   <section class="prova" aria-labelledby="t-prova">
-    <h2 id="t-prova">A prova</h2>
+    <h2 id="t-prova">As provas</h2>
     <div id="prova"><p>Carregando o resultado das provas.</p></div>
   </section>
 
@@ -123,8 +123,8 @@
     <h2 id="t-regras">O que não depende de ela entender certo</h2>
     <p class="guia">Entender fala é a parte que erra. Por isso, o que protege a agenda fica no código, depois do entendimento.</p>
     <ul>
-      <li><h3>Só grava depois de ler de volta</h3><p>Ela repete o serviço, o dia e a hora, e pergunta. Sem um sim logo depois dessa leitura, nada entra na agenda.</p></li>
-      <li><h3>Na dúvida, não é sim</h3><p>“Deixa eu ver com a minha esposa” não confirma. Um sim dito por cima da leitura, antes da hora, também não: ela lê de novo.</p></li>
+      <li><h3>Só grava depois de ler de volta</h3><p>Ela repete o serviço, o dia e a hora, e pergunta. Sem um sim logo depois dessa leitura, nada entra na agenda. Um sim dito por cima da leitura, antes da hora, também não vale.</p></li>
+      <li><h3>Na dúvida, não é sim</h3><p>“Sim, mas aceita cartão?” não confirma. Se sobrar na frase uma palavra que ela não entendeu, o sim não vale: ela lê de novo e pergunta outra vez.</p></li>
       <li><h3>Dois no mesmo horário, nunca</h3><p>Quem recusa é o banco de dados, com uma chave por dia e minuto. Se duas ligações disputam a mesma vaga, uma perde e recebe outra oferta.</p></li>
       <li><h3>Cada telefone mexe só no seu</h3><p>Para remarcar ou cancelar, vale o número de quem está ligando. Número oculto não acha horário de ninguém.</p></li>
       <li><h3>Um modelo de linguagem não confirma por você</h3><p>O servidor pode usar o Claude para as falas que as regras não entendem. Ele preenche a ficha, mas o sim que grava tem que ser ouvido pelas regras ou apertado na tecla 1.</p></li>

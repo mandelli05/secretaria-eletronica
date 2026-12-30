@@ -69,7 +69,7 @@ export function preco(centavos) {
   return (reais === 1 ? 'um real' : numero(reais) + ' reais') + (cent ? ' e ' + numero(cent) + ' centavos' : '');
 }
 
-export const cumprimento = (minutos) => (minutos < 12 * 60 ? 'bom dia' : minutos < 18 * 60 ? 'boa tarde' : 'boa noite');
+export const cumprimento = (minutos) => (minutos >= 5 * 60 && minutos < 12 * 60 ? 'bom dia' : minutos >= 12 * 60 && minutos < 18 * 60 ? 'boa tarde' : 'boa noite');
 
 /* monta 'de terça a sexta, das nove da manhã às sete da noite, e sábado, ...' a partir do cadastro */
 export function funcionamento(negocio) {
@@ -89,5 +89,6 @@ export function funcionamento(negocio) {
   const fechados = ['dom', ...ordem.slice(0, -1)].filter((c) => !negocio.funcionamento[c]).map((c) => SEMANA_CURTA[c]);
   let texto = 'O ' + negocio.quem + ' atende ' + partes.join(', e ') + '.';
   if (fechados.length) texto += ' ' + maiuscula(juntar(fechados)) + ' não abre.';
+  if ((negocio.feriados || []).length) texto += ' Em feriado nacional também não.';
   return texto;
 }

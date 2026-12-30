@@ -105,7 +105,7 @@ def preco(centavos: int) -> str:
 
 
 def cumprimento(minutos: int) -> str:
-    return "bom dia" if minutos < 12 * 60 else "boa tarde" if minutos < 18 * 60 else "boa noite"
+    return "bom dia" if 5 * 60 <= minutos < 12 * 60 else "boa tarde" if 12 * 60 <= minutos < 18 * 60 else "boa noite"
 
 
 def funcionamento(negocio: dict) -> str:
@@ -131,4 +131,6 @@ def funcionamento(negocio: dict) -> str:
     texto = "O " + negocio["quem"] + " atende " + (", e ".join(partes) if len(partes) > 1 else "".join(partes)) + "."
     if fechados:
         texto += " " + maiuscula(juntar(fechados)) + " não abre."
+    if negocio.get("feriados"):
+        texto += " Em feriado nacional também não."
     return texto

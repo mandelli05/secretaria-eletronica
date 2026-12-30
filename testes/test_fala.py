@@ -48,12 +48,15 @@ def test_preco_e_cumprimento():
     assert fala.preco(4500) == "quarenta e cinco reais"
     assert fala.preco(3550) == "trinta e cinco reais e cinquenta centavos"
     assert fala.preco(100) == "um real"
-    assert [fala.cumprimento(m) for m in (8 * 60, 13 * 60, 19 * 60)] == ["bom dia", "boa tarde", "boa noite"]
+    assert [fala.cumprimento(m) for m in (8 * 60, 13 * 60, 19 * 60, 30)] == ["bom dia", "boa tarde", "boa noite", "boa noite"]
 
 
 def test_funcionamento_sai_do_cadastro(negocio):
     assert fala.funcionamento(negocio) == ("O Nilo atende de terça a sexta, das nove da manhã às sete da noite, "
-                                           "e sábado, das oito da manhã às duas da tarde. Domingo e segunda não abre.")
+                                           "e sábado, das oito da manhã às duas da tarde. Domingo e segunda não abre. "
+                                           "Em feriado nacional também não.")
     negocio["funcionamento"]["seg"] = ["09:00", "19:00"]
     assert fala.funcionamento(negocio).startswith("O Nilo atende de segunda a sexta,")
+    assert fala.funcionamento(negocio).endswith("Domingo não abre. Em feriado nacional também não.")
+    negocio["feriados"] = []
     assert fala.funcionamento(negocio).endswith("Domingo não abre.")

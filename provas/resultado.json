@@ -329,9 +329,9 @@
  },
  "igual": {
   "fichas": 2434,
-  "frases": 684,
+  "frases": 686,
   "ligacoes": 160,
   "respostas_do_sim": 278
  },
- "ms_por_fala": 0.23
+ "ms_por_fala": 0.24
 }

@@ -145,7 +145,7 @@ h2 { font: 400 clamp(1.05rem, 3.6vw, 1.4rem)/1.35 var(--aparelho); }
 h3 { font: 700 1.05rem/1.35 var(--texto); }
 .guia { margin-top: 12px; max-width: 64ch; color: #dfe5f5; }
 
-.lado-a-lado { display: grid; gap: 22px; margin-top: 24px; }
+.lado-a-lado { display: grid; gap: 22px; margin-top: 24px; align-items: start; }
 .ficha { padding: 16px 16px 8px; border-radius: 3px; background: var(--papel); color: var(--tinta); }
 .ficha dl { margin-top: 8px; }
 .ficha dl div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 8px; padding: 7px 0; border-bottom: 1px dotted #8c97b8; }
@@ -164,8 +164,9 @@ h3 { font: 700 1.05rem/1.35 var(--texto); }
 .prova > div { margin-top: 12px; }
 .prova p { max-width: 66ch; color: #dfe5f5; }
 .prova p + p, .prova h3 + p { margin-top: 10px; }
-.prova .tabela + p { margin-top: 18px; }
-.prova h3 { margin-top: 30px; }
+.prova .tabela + p, .prova .barra + p { margin-top: 18px; }
+.prova h3 { margin-top: 34px; }
+.prova > div > h3:first-child { margin-top: 18px; }
 .barra { margin-top: 18px; max-width: 34rem; }
 .barra span { display: flex; justify-content: space-between; align-items: end; gap: 12px; font-weight: 700; }
 .barra span b:last-child { white-space: nowrap; }

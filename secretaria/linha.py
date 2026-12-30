@@ -168,8 +168,10 @@ def criar_app(negocio: dict | None = None, agenda: Agenda | None = None, relogio
         if await formulario(pedido) is None:
             return Response("assinatura inválida", status_code=403)
         http = base(pedido)
+        # interruptible: a fala de quem ligou corta a voz. reportInputDuringAgentSpeech: e chega aqui mesmo assim
+        # (o padrão da Twilio é não mandar o que foi dito por cima da voz, e a tecla 1 apertada no meio da pergunta sumiria)
         atributos = {"url": http.replace("http", "ws", 1) + "/linha", "language": "pt-BR", "interruptible": "any",
-                     "dtmfDetection": "true", "events": "speaker-events",
+                     "reportInputDuringAgentSpeech": "any", "dtmfDetection": "true", "events": "speaker-events",
                      "hints": ",".join([s["nome"] for s in negocio["servicos"]] + [negocio["quem"], "remarcar", "desmarcar"])}
         for nome, variavel in (("ttsProvider", "SECRETARIA_TTS"), ("voice", "SECRETARIA_VOZ"),
                                ("transcriptionProvider", "SECRETARIA_STT")):

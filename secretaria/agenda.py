@@ -33,8 +33,12 @@ class Agenda:
 
     # ------------------------------------------------------------------ consultas
 
+    def feriado(self, dia: str) -> bool:
+        """Feriado de data fixa, cadastrado como mês-dia. Nesses dias a barbearia não abre."""
+        return dia[5:] in self.negocio.get("feriados", [])
+
     def aberto(self, dia: str) -> tuple[int, int] | None:
-        horario = self.negocio["funcionamento"][cal.chave(dia)]
+        horario = None if self.feriado(dia) else self.negocio["funcionamento"][cal.chave(dia)]
         return (cal.minutos(horario[0]), cal.minutos(horario[1])) if horario else None
 
     def conferir_dia(self, dia: str, agora: Agora) -> str | None:

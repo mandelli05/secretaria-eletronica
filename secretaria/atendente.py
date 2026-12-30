@@ -323,7 +323,8 @@ class Atendente:
         if motivo:
             texto = {"passado": "Esse dia já passou.",
                      "longe": "Eu só marco até " + fala.numero(self.negocio["horizonte_dias"]) + " dias para a frente.",
-                     "fechado": self._quando(self.dia) + " a barbearia não abre."}[motivo]
+                     "fechado": self._quando(self.dia) + (" é feriado, e" if agenda.feriado(self.dia) else "")
+                     + " a barbearia não abre."}[motivo]
             self.dia = self.hora = None
             return self._perguntar(r, "dia", texto, "Que outro dia fica bom?")
         livres = agenda.livres(self.dia, self.servico, agora, ignorar)

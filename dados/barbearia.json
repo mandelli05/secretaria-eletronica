@@ -1,25 +1,71 @@
 {
   "nome": "Barbearia do Nilo",
   "quem": "Nilo",
-  "endereco_falado": "na Rua das Palmeiras, cento e vinte, no Centro de Vitória",
+  "endereco_falado": "na Rua das Tesouras, número cem, no Centro",
   "grade_min": 30,
   "antecedencia_min": 30,
   "horizonte_dias": 30,
   "funcionamento": {
     "dom": null,
     "seg": null,
-    "ter": ["09:00", "19:00"],
-    "qua": ["09:00", "19:00"],
-    "qui": ["09:00", "19:00"],
-    "sex": ["09:00", "19:00"],
-    "sab": ["08:00", "14:00"]
+    "ter": [
+      "09:00",
+      "19:00"
+    ],
+    "qua": [
+      "09:00",
+      "19:00"
+    ],
+    "qui": [
+      "09:00",
+      "19:00"
+    ],
+    "sex": [
+      "09:00",
+      "19:00"
+    ],
+    "sab": [
+      "08:00",
+      "14:00"
+    ]
   },
   "pausas": {
-    "ter": [["12:00", "13:00"]],
-    "qua": [["12:00", "13:00"]],
-    "qui": [["12:00", "13:00"]],
-    "sex": [["12:00", "13:00"]]
+    "ter": [
+      [
+        "12:00",
+        "13:00"
+      ]
+    ],
+    "qua": [
+      [
+        "12:00",
+        "13:00"
+      ]
+    ],
+    "qui": [
+      [
+        "12:00",
+        "13:00"
+      ]
+    ],
+    "sex": [
+      [
+        "12:00",
+        "13:00"
+      ]
+    ]
   },
+  "feriados": [
+    "01-01",
+    "04-21",
+    "05-01",
+    "09-07",
+    "10-12",
+    "11-02",
+    "11-15",
+    "11-20",
+    "12-25"
+  ],
   "servicos": [
     {
       "id": "corte",
@@ -27,7 +73,18 @@
       "artigo": "o",
       "minutos": 30,
       "preco": 4500,
-      "sinonimos": ["corte", "cortar", "corta", "cabelo", "cabelinho", "degrade", "maquina", "tesoura", "aparar o cabelo", "dar um tapa no cabelo"]
+      "sinonimos": [
+        "corte",
+        "cortar",
+        "corta",
+        "cabelo",
+        "cabelinho",
+        "degrade",
+        "maquina",
+        "tesoura",
+        "aparar o cabelo",
+        "dar um tapa no cabelo"
+      ]
     },
     {
       "id": "barba",
@@ -35,7 +92,12 @@
       "artigo": "a",
       "minutos": 30,
       "preco": 3500,
-      "sinonimos": ["barba", "barbear", "bigode", "cavanhaque"]
+      "sinonimos": [
+        "barba",
+        "barbear",
+        "bigode",
+        "cavanhaque"
+      ]
     },
     {
       "id": "completo",
@@ -43,7 +105,18 @@
       "artigo": "o",
       "minutos": 60,
       "preco": 7000,
-      "sinonimos": ["corte e barba", "cabelo e barba", "barba e cabelo", "barba e corte", "cortar e fazer a barba", "os dois", "as duas coisas", "completo", "combo", "pacote"]
+      "sinonimos": [
+        "corte e barba",
+        "cabelo e barba",
+        "barba e cabelo",
+        "barba e corte",
+        "cortar e fazer a barba",
+        "os dois",
+        "as duas coisas",
+        "completo",
+        "combo",
+        "pacote"
+      ]
     },
     {
       "id": "infantil",
@@ -51,7 +124,20 @@
       "artigo": "o",
       "minutos": 30,
       "preco": 4000,
-      "sinonimos": ["infantil", "crianca", "criancas", "meu filho", "meu menino", "meu neto", "meu garoto", "meu sobrinho", "pro menino", "pro garoto", "pro meu filho", "do meu filho"]
+      "sinonimos": [
+        "infantil",
+        "crianca",
+        "criancas",
+        "meu filho",
+        "meu menino",
+        "meu neto",
+        "meu garoto",
+        "meu sobrinho",
+        "pro menino",
+        "pro garoto",
+        "pro meu filho",
+        "do meu filho"
+      ]
     }
   ]
 }

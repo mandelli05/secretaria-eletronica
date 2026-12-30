@@ -14,8 +14,11 @@ export class Agenda {
 
   // ------------------------------------------------------------------ consultas
 
+  /* feriado de data fixa, cadastrado como mês-dia. Nesses dias a barbearia não abre */
+  feriado(dia) { return (this.negocio.feriados || []).includes(dia.slice(5)); }
+
   aberto(dia) {
-    const horario = this.negocio.funcionamento[cal.chave(dia)];
+    const horario = this.feriado(dia) ? null : this.negocio.funcionamento[cal.chave(dia)];
     return horario ? [cal.minutos(horario[0]), cal.minutos(horario[1])] : null;
   }
 

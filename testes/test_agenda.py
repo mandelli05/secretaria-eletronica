@@ -111,3 +111,10 @@ def test_a_agenda_fica_no_arquivo(negocio, tmp_path):
     de_novo = Agenda(negocio, caminho)
     assert de_novo.do_dia(SEXTA)[0]["nome"] == "Ana"
     assert de_novo.marcar(SEXTA, h(15), "corte", "Beto", "+552", AGORA)["motivo"] == "ocupado"
+
+
+def test_feriado_de_data_fixa_nao_abre(negocio, agenda):
+    assert agenda.feriado("2027-01-01") and agenda.aberto("2027-01-01") is None          # uma sexta-feira
+    assert agenda.conferir_dia("2027-01-01", ("2026-12-30", 600)) == "fechado"
+    assert agenda.marcar("2027-01-01", 600, "corte", "Ana", "+551", ("2026-12-30", 600)) == {"ok": False, "motivo": "fechado"}
+    assert not agenda.feriado("2027-01-08") and agenda.aberto("2027-01-08") == (540, 1140)

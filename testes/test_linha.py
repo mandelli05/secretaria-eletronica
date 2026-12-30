@@ -113,7 +113,7 @@ def test_ignora_fala_pela_metade_mensagem_estranha_e_o_que_vem_antes_do_setup(ap
                          {"type": "novidade"}, {"type": "setup", "callSid": "CA2", "from": "+550"}):
             ws.send_text(json.dumps(estranha))
         ws.send_text(json.dumps({"type": "prompt", "voicePrompt": "onde fica?", "last": True}))
-        assert "Rua das Palmeiras" in json.loads(ws.receive_text())["token"]     # a primeira resposta é a desta pergunta
+        assert "Rua das Tesouras" in json.loads(ws.receive_text())["token"]     # a primeira resposta é a desta pergunta
 
 
 def test_o_que_a_twilio_recebe_quando_o_telefone_toca(negocio, agenda):
@@ -126,6 +126,7 @@ def test_o_que_a_twilio_recebe_quando_o_telefone_toca(negocio, agenda):
     assert raiz.tag == "Response" and conecta.get("action") == SITE + "/fim"
     assert rele.get("url") == "wss://secretaria.exemplo.com.br/linha" and rele.get("language") == "pt-BR"
     assert rele.get("dtmfDetection") == "true" and rele.get("events") == "speaker-events" and "corte e barba" in rele.get("hints")
+    assert (rele.get("interruptible"), rele.get("reportInputDuringAgentSpeech")) == ("any", "any")
 
 
 def test_fim_da_conversa_passa_para_a_pessoa_ou_desliga(negocio, agenda):

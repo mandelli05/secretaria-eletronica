@@ -16,6 +16,9 @@ from .telefone import em_processo, pela_rede
 
 
 def _ligar(args) -> None:
+    import logging
+
+    logging.getLogger("secretaria").setLevel(logging.ERROR)     # pelo terminal não tem Twilio para conferir assinatura
     negocio = carregar_negocio()
     if args.url:
         contexto = pela_rede(args.url, de=args.de)

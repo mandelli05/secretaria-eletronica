@@ -75,7 +75,7 @@ def falas(negocio: dict) -> dict:
         "lista": [[x, liga, fala.lista_de_horas(x, liga)] for x in listas for liga in (" e ", " ou ")],
         "dia": [[cal.somar(h, n), h, artigo, fala.dia(cal.somar(h, n), h, artigo)] for h in HOJES for n in range(0, 40, 3) for artigo in (False, True)],
         "preco": [[c, fala.preco(c)] for c in (100, 150, 3500, 3550, 4000, 4500, 7000, 12345, 99999)],
-        "cumprimento": [[m, fala.cumprimento(m)] for m in (0, 719, 720, 1079, 1080, 1439)],
+        "cumprimento": [[m, fala.cumprimento(m)] for m in (0, 299, 300, 719, 720, 1079, 1080, 1439)],
         "funcionamento": fala.funcionamento(negocio),
     }
 

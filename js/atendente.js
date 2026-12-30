@@ -239,7 +239,7 @@ export class Atendente {
     if (motivo) {
       const texto = { passado: 'Esse dia já passou.',
         longe: 'Eu só marco até ' + fala.numero(this.negocio.horizonte_dias) + ' dias para a frente.',
-        fechado: this.quando(this.dia) + ' a barbearia não abre.' }[motivo];
+        fechado: this.quando(this.dia) + (agenda.feriado(this.dia) ? ' é feriado, e' : '') + ' a barbearia não abre.' }[motivo];
       this.dia = this.hora = null;
       return this.perguntar(r, 'dia', texto, 'Que outro dia fica bom?');
     }

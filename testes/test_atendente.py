@@ -159,7 +159,7 @@ def test_ninguem_mexe_no_horario_de_outro_telefone(conversa, agenda):
 def test_informacoes_e_volta_para_o_que_estava_fazendo(conversa):
     c = conversa()
     assert c.diz("quanto custa o corte?") == "O corte custa quarenta e cinco reais. Quer marcar um horário?"
-    assert c.diz("onde fica?").startswith("A Barbearia do Nilo fica na Rua das Palmeiras, cento e vinte, no Centro de Vitória.")
+    assert c.diz("onde fica?").startswith("A Barbearia do Nilo fica na Rua das Tesouras, número cem, no Centro.")
     assert c.diz("vocês abrem sábado?").startswith("No sábado, dia nove, o Nilo atende das oito da manhã às duas da tarde.")
     assert c.diz("e domingo?") != ""
     c.diz("corte sexta")
@@ -391,3 +391,10 @@ def test_com_dois_horarios_cancela_o_que_a_pessoa_disse(conversa, agenda):
     assert c.diz("sim, mas é o de sábado") == "Achei o outro: barba, sábado, dia nove, às dez da manhã. Posso cancelar?"
     assert c.diz("isso") == "Cancelado. Posso ajudar em mais alguma coisa?"
     assert [x["dia"] for x in agenda.todos()] == [SEXTA]
+
+
+def test_feriado_ela_avisa_e_pede_outro_dia(negocio, agenda):
+    from conftest import Conversa
+    c = Conversa(negocio, agenda, agora=("2026-12-30", 10 * 60))
+    assert c.diz("quero um corte na sexta") == "Na sexta-feira, dia primeiro de janeiro, é feriado, e a barbearia não abre. Que outro dia fica bom?"
+    assert c.diz("sábado então").startswith("Sábado, dia dois de janeiro, tenho")
