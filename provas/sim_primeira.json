@@ -1,0 +1,69 @@
+{
+ "nao_eram_sim": 82,
+ "sim_falso": 0,
+ "eram_sim": 62,
+ "sim_perdido": 12,
+ "falsos": [],
+ "perdidos": [
+  {
+   "fala": "isso, pode fechar",
+   "cena": "marcar",
+   "falou": "Não peguei tudo. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "pode, por favor",
+   "cena": "marcar",
+   "falou": "Não entendi. Pode dizer sim ou não, ou apertar um para sim e dois para não. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "afirmativo",
+   "cena": "marcar",
+   "falou": "Não entendi. Pode dizer sim ou não, ou apertar um para sim e dois para não. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "tá joia",
+   "cena": "marcar",
+   "falou": "Não entendi. Pode dizer sim ou não, ou apertar um para sim e dois para não. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "show, pode marcar",
+   "cena": "marcar",
+   "falou": "Não peguei tudo. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "pode mandar ver",
+   "cena": "marcar",
+   "falou": "Não peguei tudo. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "sim, pode ser nesse horário mesmo",
+   "cena": "marcar",
+   "falou": "Não peguei tudo. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "tá legal",
+   "cena": "marcar",
+   "falou": "Não entendi. Pode dizer sim ou não, ou apertar um para sim e dois para não. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "pode deixar assim",
+   "cena": "marcar",
+   "falou": "Não entendi. Pode dizer sim ou não, ou apertar um para sim e dois para não. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "certíssimo",
+   "cena": "marcar",
+   "falou": "Não entendi. Pode dizer sim ou não, ou apertar um para sim e dois para não. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "sim, por gentileza",
+   "cena": "marcar",
+   "falou": "Não peguei tudo. Só para garantir: corte, sexta-feira, dia oito, às quatro da tarde. Posso confirmar?"
+  },
+  {
+   "fala": "cancela, por favor",
+   "cena": "cancelar",
+   "falou": "Só para garantir. É para cancelar corte, sexta-feira, dia oito, às quatro da tarde. Posso cancelar?"
+  }
+ ]
+}
