@@ -1,0 +1,937 @@
+{
+ "hoje": "2027-01-06",
+ "sobre": "A prova: falas escritas à mão depois que as regras do ouvido ficaram prontas. Não foram usadas para ajustar nada.",
+ "falas": [
+  {
+   "fala": "Opa, bom dia! Tem como marcar um horário pra hoje?",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "dia": "2027-01-06"
+   }
+  },
+  {
+   "fala": "Boa tarde, queria saber se tem vaga pra cortar o cabelo amanhã à tarde",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "corte",
+    "dia": "2027-01-07",
+    "periodo": "tarde"
+   }
+  },
+  {
+   "fala": "Oi, é da barbearia? Queria marcar barba pra sexta-feira às dez da manhã",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "barba",
+    "dia": "2027-01-08",
+    "hora": "10:00"
+   }
+  },
+  {
+   "fala": "Queria ver um horário com o Nilo pra sábado cedo",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "dia": "2027-01-09",
+    "periodo": "manha"
+   }
+  },
+  {
+   "fala": "Eu preciso cortar o cabelo ainda essa semana, pode ser quinta",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "corte",
+    "dia": "2027-01-07"
+   }
+  },
+  {
+   "fala": "Me arruma um horário aí pra dar um trato na barba no sábado",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "barba",
+    "dia": "2027-01-09"
+   }
+  },
+  {
+   "fala": "Quero marcar corte e barba pro dia doze, lá pelas três",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "completo",
+    "dia": "2027-01-12",
+    "hora": "15:00"
+   }
+  },
+  {
+   "fala": "Bom dia, gostaria de agendar um corte infantil para o meu filho amanhã às nove e meia",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "infantil",
+    "dia": "2027-01-07",
+    "hora": "09:30"
+   }
+  },
+  {
+   "fala": "Tem horário disponível hoje depois das seis?",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "dia": "2027-01-06",
+    "desde": "18:00"
+   }
+  },
+  {
+   "fala": "Dá pra encaixar eu hoje à tarde? É só a barba",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "barba",
+    "dia": "2027-01-06",
+    "periodo": "tarde"
+   }
+  },
+  {
+   "fala": "Quero remarcar o meu horário de sexta pra segunda que vem",
+   "esperando": null,
+   "certo": {
+    "intencao": "remarcar",
+    "dia": "2027-01-11"
+   }
+  },
+  {
+   "fala": "Olha, eu marquei pra amanhã mas não vou conseguir ir",
+   "esperando": null,
+   "certo": {
+    "intencao": "cancelar",
+    "dia": "2027-01-07"
+   }
+  },
+  {
+   "fala": "Preciso cancelar, aconteceu um problema aqui",
+   "esperando": null,
+   "certo": {
+    "intencao": "cancelar"
+   }
+  },
+  {
+   "fala": "Queria trocar meu horário, tem como passar pra mais tarde?",
+   "esperando": null,
+   "certo": {
+    "intencao": "remarcar"
+   }
+  },
+  {
+   "fala": "Vocês abrem amanhã?",
+   "esperando": null,
+   "certo": {
+    "intencao": "funcionamento",
+    "dia": "2027-01-07"
+   }
+  },
+  {
+   "fala": "Que horas vocês fecham no sábado?",
+   "esperando": null,
+   "certo": {
+    "intencao": "funcionamento",
+    "dia": "2027-01-09"
+   }
+  },
+  {
+   "fala": "A barbearia funciona de segunda?",
+   "esperando": null,
+   "certo": {
+    "intencao": "funcionamento",
+    "dia": "2027-01-11"
+   }
+  },
+  {
+   "fala": "Qual é o preço do corte infantil?",
+   "esperando": null,
+   "certo": {
+    "intencao": "preco",
+    "servico": "infantil"
+   }
+  },
+  {
+   "fala": "Quanto fica cabelo e barba?",
+   "esperando": null,
+   "certo": {
+    "intencao": "preco",
+    "servico": "completo"
+   }
+  },
+  {
+   "fala": "Quanto vocês cobram pra fazer só a barba?",
+   "esperando": null,
+   "certo": {
+    "intencao": "preco",
+    "servico": "barba"
+   }
+  },
+  {
+   "fala": "Fica em que rua mesmo?",
+   "esperando": null,
+   "certo": {
+    "intencao": "endereco"
+   }
+  },
+  {
+   "fala": "Me passa o endereço, por favor",
+   "esperando": null,
+   "certo": {
+    "intencao": "endereco"
+   }
+  },
+  {
+   "fala": "Eu queria falar direto com o Nilo",
+   "esperando": null,
+   "certo": {
+    "intencao": "pessoa"
+   }
+  },
+  {
+   "fala": "Tem alguém aí que possa me atender?",
+   "esperando": null,
+   "certo": {
+    "intencao": "pessoa"
+   }
+  },
+  {
+   "fala": "Qual que é o meu horário mesmo? Esqueci",
+   "esperando": null,
+   "certo": {
+    "intencao": "meu_horario"
+   }
+  },
+  {
+   "fala": "Eu tô marcado pra que dia?",
+   "esperando": null,
+   "certo": {
+    "intencao": "meu_horario"
+   }
+  },
+  {
+   "fala": "Alô? Alô, tá me ouvindo?",
+   "esperando": null,
+   "certo": {}
+  },
+  {
+   "fala": "Boa noite",
+   "esperando": null,
+   "certo": {}
+  },
+  {
+   "fala": "Ô chefe, corta cabelo de criança aí?",
+   "esperando": null,
+   "certo": {
+    "servico": "infantil"
+   }
+  },
+  {
+   "fala": "quero agendar pra depois de amanhã de manhã, barba e cabelo",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "completo",
+    "dia": "2027-01-08",
+    "periodo": "manha"
+   }
+  },
+  {
+   "fala": "sábado que vem às onze horas, corte",
+   "esperando": null,
+   "certo": {
+    "servico": "corte",
+    "dia": "2027-01-09",
+    "hora": "11:00"
+   }
+  },
+  {
+   "fala": "dia 9 às 8 e meia",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-09",
+    "hora": "08:30"
+   }
+  },
+  {
+   "fala": "na terça-feira, dia 12, quinze para as cinco",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-12",
+    "hora": "16:45"
+   }
+  },
+  {
+   "fala": "amanhã no primeiro horário",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-07"
+   }
+  },
+  {
+   "fala": "hoje, o mais tarde que der",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-06"
+   }
+  },
+  {
+   "fala": "pode ser semana que vem, na quarta, depois do almoço",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-13",
+    "periodo": "tarde"
+   }
+  },
+  {
+   "fala": "vinte e dois de janeiro, duas e meia da tarde",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-22",
+    "hora": "14:30"
+   }
+  },
+  {
+   "fala": "queria marcar pro meu pai, ele quer cortar o cabelo e a barba",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "completo"
+   }
+  },
+  {
+   "fala": "é pra cortar o cabelo do meu menino de 5 anos",
+   "esperando": null,
+   "certo": {
+    "servico": "infantil"
+   }
+  },
+  {
+   "fala": "tem horário pra duas pessoas no sábado de manhã?",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "dia": "2027-01-09",
+    "periodo": "manha"
+   }
+  },
+  {
+   "fala": "eu queria um horário às 19 horas hoje",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-06",
+    "hora": "19:00"
+   }
+  },
+  {
+   "fala": "marca pra mim sexta, 14 horas, corte simples",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "corte",
+    "dia": "2027-01-08",
+    "hora": "14:00"
+   }
+  },
+  {
+   "fala": "qual o horário mais cedo que você tem amanhã?",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-07"
+   }
+  },
+  {
+   "fala": "preciso de um corte urgente, tem hoje?",
+   "esperando": null,
+   "certo": {
+    "servico": "corte",
+    "dia": "2027-01-06"
+   }
+  },
+  {
+   "fala": "Obrigado, era só isso mesmo",
+   "esperando": null,
+   "certo": {
+    "intencao": "despedida"
+   }
+  },
+  {
+   "fala": "Queria marcar um horário pra fazer a sobrancelha",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar"
+   }
+  },
+  {
+   "fala": "boa tarde, é o Jorge, eu queria confirmar meu horário de amanhã",
+   "esperando": null,
+   "certo": {
+    "intencao": "meu_horario",
+    "dia": "2027-01-07"
+   }
+  },
+  {
+   "fala": "Me vê um corte pra agora, tô aqui perto",
+   "esperando": null,
+   "certo": {
+    "servico": "corte",
+    "dia": "2027-01-06"
+   }
+  },
+  {
+   "fala": "quero cortar na quinta-feira que vem, depois das 18h",
+   "esperando": null,
+   "certo": {
+    "intencao": "marcar",
+    "servico": "corte",
+    "dia": "2027-01-07",
+    "desde": "18:00"
+   }
+  },
+  {
+   "fala": "Tem como desmarcar o de amanhã e marcar pra sexta?",
+   "esperando": null,
+   "certo": {
+    "intencao": "remarcar",
+    "dia": "2027-01-08"
+   }
+  },
+  {
+   "fala": "Qual a forma de pagamento?",
+   "esperando": null,
+   "certo": {}
+  },
+  {
+   "fala": "Eu queria saber se dá tempo de cortar hoje ainda",
+   "esperando": null,
+   "certo": {
+    "servico": "corte",
+    "dia": "2027-01-06"
+   }
+  },
+  {
+   "fala": "Quero mudar a hora do meu corte de sábado",
+   "esperando": null,
+   "certo": {
+    "intencao": "remarcar",
+    "servico": "corte",
+    "dia": "2027-01-09"
+   }
+  },
+  {
+   "fala": "o de sempre, corte",
+   "esperando": "servico",
+   "certo": {
+    "servico": "corte"
+   }
+  },
+  {
+   "fala": "barba só",
+   "esperando": "servico",
+   "certo": {
+    "servico": "barba"
+   }
+  },
+  {
+   "fala": "quero fazer os dois, cabelo e barba",
+   "esperando": "servico",
+   "certo": {
+    "servico": "completo"
+   }
+  },
+  {
+   "fala": "é pro meu filho",
+   "esperando": "servico",
+   "certo": {
+    "servico": "infantil"
+   }
+  },
+  {
+   "fala": "cabelo",
+   "esperando": "servico",
+   "certo": {
+    "servico": "corte"
+   }
+  },
+  {
+   "fala": "só aparar a barba e o bigode",
+   "esperando": "servico",
+   "certo": {
+    "servico": "barba"
+   }
+  },
+  {
+   "fala": "tanto faz, o mais barato",
+   "esperando": "servico",
+   "certo": {}
+  },
+  {
+   "fala": "corte masculino normal",
+   "esperando": "servico",
+   "certo": {
+    "servico": "corte"
+   }
+  },
+  {
+   "fala": "amanhã cedo",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-07",
+    "periodo": "manha"
+   }
+  },
+  {
+   "fala": "pode ser hoje mesmo?",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-06"
+   }
+  },
+  {
+   "fala": "sexta agora",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-08"
+   }
+  },
+  {
+   "fala": "quinta, não, sexta",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-08"
+   }
+  },
+  {
+   "fala": "dia quinze",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-15"
+   }
+  },
+  {
+   "fala": "só no sábado que eu posso",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-09"
+   }
+  },
+  {
+   "fala": "essa semana ainda, quinta ou sexta",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-08"
+   }
+  },
+  {
+   "fala": "o primeiro dia que tiver",
+   "esperando": "dia",
+   "certo": {}
+  },
+  {
+   "fala": "daqui a uma semana",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-13"
+   }
+  },
+  {
+   "fala": "sexta-feira, dia oito",
+   "esperando": "dia",
+   "certo": {
+    "dia": "2027-01-08"
+   }
+  },
+  {
+   "fala": "às quatro e meia",
+   "esperando": "hora",
+   "certo": {
+    "hora": "16:30"
+   }
+  },
+  {
+   "fala": "nove horas",
+   "esperando": "hora",
+   "certo": {
+    "hora": "09:00"
+   }
+  },
+  {
+   "fala": "pode ser às onze?",
+   "esperando": "hora",
+   "certo": {
+    "hora": "11:00"
+   }
+  },
+  {
+   "fala": "meio-dia e meia",
+   "esperando": "hora",
+   "certo": {
+    "hora": "12:30"
+   }
+  },
+  {
+   "fala": "uma hora da tarde",
+   "esperando": "hora",
+   "certo": {
+    "hora": "13:00"
+   }
+  },
+  {
+   "fala": "cinco e quinze",
+   "esperando": "hora",
+   "certo": {
+    "hora": "17:15"
+   }
+  },
+  {
+   "fala": "de manhã, lá pelas dez",
+   "esperando": "hora",
+   "certo": {
+    "hora": "10:00"
+   }
+  },
+  {
+   "fala": "o último horário do dia",
+   "esperando": "hora",
+   "certo": {
+    "ordinal": -1
+   }
+  },
+  {
+   "fala": "o mais cedo possível",
+   "esperando": "hora",
+   "certo": {}
+  },
+  {
+   "fala": "quinze e trinta",
+   "esperando": "hora",
+   "certo": {
+    "hora": "15:30"
+   }
+  },
+  {
+   "fala": "às 16h",
+   "esperando": "hora",
+   "certo": {
+    "hora": "16:00"
+   }
+  },
+  {
+   "fala": "três horas",
+   "esperando": "hora",
+   "certo": {
+    "hora": "15:00"
+   }
+  },
+  {
+   "fala": "pode ser a das duas e meia",
+   "esperando": "hora",
+   "certo": {
+    "hora": "14:30"
+   }
+  },
+  {
+   "fala": "esse das três tá bom",
+   "esperando": "hora",
+   "certo": {
+    "hora": "15:00"
+   }
+  },
+  {
+   "fala": "qualquer um",
+   "esperando": "hora",
+   "certo": {
+    "ordinal": 1
+   }
+  },
+  {
+   "fala": "depois das quatro",
+   "esperando": "hora",
+   "certo": {
+    "desde": "16:00"
+   }
+  },
+  {
+   "fala": "à noite não tem?",
+   "esperando": "hora",
+   "certo": {
+    "periodo": "noite"
+   }
+  },
+  {
+   "fala": "tem mais tarde?",
+   "esperando": "hora",
+   "certo": {
+    "periodo": "tarde"
+   }
+  },
+  {
+   "fala": "sete da noite",
+   "esperando": "hora",
+   "certo": {
+    "hora": "19:00"
+   }
+  },
+  {
+   "fala": "É o Fernando",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Fernando"
+   }
+  },
+  {
+   "fala": "Pode botar no nome da Cláudia",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Cláudia"
+   }
+  },
+  {
+   "fala": "José Carlos",
+   "esperando": "nome",
+   "certo": {
+    "nome": "José Carlos"
+   }
+  },
+  {
+   "fala": "meu nome é Wellington dos Santos",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Wellington dos Santos"
+   }
+  },
+  {
+   "fala": "aqui é o Seu Antônio",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Antônio"
+   }
+  },
+  {
+   "fala": "Bia",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Bia"
+   }
+  },
+  {
+   "fala": "é no nome do meu filho, o Enzo",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Enzo"
+   }
+  },
+  {
+   "fala": "Maria Eduarda Oliveira",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Maria Eduarda Oliveira"
+   }
+  },
+  {
+   "fala": "pode ser Paulo mesmo",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Paulo"
+   }
+  },
+  {
+   "fala": "Jéssica com dois esses",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Jéssica"
+   }
+  },
+  {
+   "fala": "Pode, pode confirmar",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Isso aí",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Tá certinho",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Confirmado",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Sim, por favor",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Beleza, fechou",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Não, espera, é sábado, não sexta",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": false,
+    "dia": "2027-01-09"
+   }
+  },
+  {
+   "fala": "Não, eu falei quatro horas",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": false,
+    "hora": "16:00"
+   }
+  },
+  {
+   "fala": "Acho que sim",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Ainda não, deixa eu ver uma coisa",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": false
+   }
+  },
+  {
+   "fala": "Pera aí que eu vou olhar minha agenda",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": null
+   }
+  },
+  {
+   "fala": "É isso mesmo, obrigado",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Sim, mas no nome do meu irmão, Tiago",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true,
+    "nome": "Tiago"
+   }
+  },
+  {
+   "fala": "Tá bom assim",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Não quero mais não",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": false
+   }
+  },
+  {
+   "fala": "Uhum",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "pode marcar",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   }
+  },
+  {
+   "fala": "Não, só isso",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "despedida"
+   }
+  },
+  {
+   "fala": "Era isso, valeu",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "despedida"
+   }
+  },
+  {
+   "fala": "Não, muito obrigada",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "despedida"
+   }
+  },
+  {
+   "fala": "Ah, quanto que é mesmo o corte?",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "preco",
+    "servico": "corte"
+   }
+  },
+  {
+   "fala": "Sim, queria marcar outro horário pra minha esposa",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "marcar"
+   }
+  },
+  {
+   "fala": "Tchau, bom trabalho",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "despedida"
+   }
+  },
+  {
+   "fala": "Por enquanto é só",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "despedida"
+   }
+  },
+  {
+   "fala": "Nada não, brigado",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "despedida"
+   }
+  },
+  {
+   "fala": "Só mais uma coisa, vocês aceitam cartão?",
+   "esperando": "mais",
+   "certo": {}
+  }
+ ]
+}

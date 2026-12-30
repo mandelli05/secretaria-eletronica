@@ -1,0 +1,206 @@
+{
+ "sobre": "A primeira correção da prova, antes de qualquer conserto. É o número que vale.",
+ "falas": 126,
+ "certas": 109,
+ "por_pergunta": {
+  "abertura": [
+   47,
+   53
+  ],
+  "servico": [
+   8,
+   8
+  ],
+  "dia": [
+   10,
+   10
+  ],
+  "hora": [
+   15,
+   19
+  ],
+  "nome": [
+   8,
+   10
+  ],
+  "confirmar": [
+   13,
+   17
+  ],
+  "mais": [
+   8,
+   9
+  ]
+ },
+ "erros": [
+  {
+   "fala": "Eu queria falar direto com o Nilo",
+   "esperando": null,
+   "certo": {
+    "intencao": "pessoa"
+   },
+   "disse": {}
+  },
+  {
+   "fala": "Tem alguém aí que possa me atender?",
+   "esperando": null,
+   "certo": {
+    "intencao": "pessoa"
+   },
+   "disse": {}
+  },
+  {
+   "fala": "Eu tô marcado pra que dia?",
+   "esperando": null,
+   "certo": {
+    "intencao": "meu_horario"
+   },
+   "disse": {}
+  },
+  {
+   "fala": "na terça-feira, dia 12, quinze para as cinco",
+   "esperando": null,
+   "certo": {
+    "dia": "2027-01-12",
+    "hora": "16:45"
+   },
+   "disse": {
+    "dia": "2027-01-12",
+    "hora": "17:00"
+   }
+  },
+  {
+   "fala": "Me vê um corte pra agora, tô aqui perto",
+   "esperando": null,
+   "certo": {
+    "servico": "corte",
+    "dia": "2027-01-06"
+   },
+   "disse": {
+    "servico": "corte"
+   }
+  },
+  {
+   "fala": "Tem como desmarcar o de amanhã e marcar pra sexta?",
+   "esperando": null,
+   "certo": {
+    "intencao": "remarcar",
+    "dia": "2027-01-08"
+   },
+   "disse": {
+    "intencao": "cancelar",
+    "dia": "2027-01-08"
+   }
+  },
+  {
+   "fala": "cinco e quinze",
+   "esperando": "hora",
+   "certo": {
+    "hora": "17:15"
+   },
+   "disse": {
+    "hora": "15:00"
+   }
+  },
+  {
+   "fala": "o mais cedo possível",
+   "esperando": "hora",
+   "certo": {},
+   "disse": {
+    "periodo": "manha"
+   }
+  },
+  {
+   "fala": "quinze e trinta",
+   "esperando": "hora",
+   "certo": {
+    "hora": "15:30"
+   },
+   "disse": {
+    "hora": "15:00"
+   }
+  },
+  {
+   "fala": "qualquer um",
+   "esperando": "hora",
+   "certo": {
+    "ordinal": 1
+   },
+   "disse": {
+    "hora": "13:00",
+    "ordinal": 1
+   }
+  },
+  {
+   "fala": "é no nome do meu filho, o Enzo",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Enzo"
+   },
+   "disse": {
+    "servico": "infantil",
+    "nome": "Enzo"
+   }
+  },
+  {
+   "fala": "Jéssica com dois esses",
+   "esperando": "nome",
+   "certo": {
+    "nome": "Jéssica"
+   },
+   "disse": {
+    "nome": "Jéssica Com Dois Esses"
+   }
+  },
+  {
+   "fala": "Não, espera, é sábado, não sexta",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": false,
+    "dia": "2027-01-09"
+   },
+   "disse": {
+    "dia": "2027-01-08"
+   }
+  },
+  {
+   "fala": "Ainda não, deixa eu ver uma coisa",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": false
+   },
+   "disse": {
+    "hora": "13:00"
+   }
+  },
+  {
+   "fala": "Pera aí que eu vou olhar minha agenda",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": null
+   },
+   "disse": {
+    "intencao": "marcar"
+   }
+  },
+  {
+   "fala": "pode marcar",
+   "esperando": "confirmar",
+   "certo": {
+    "sim": true
+   },
+   "disse": {
+    "intencao": "marcar",
+    "sim": true
+   }
+  },
+  {
+   "fala": "Nada não, brigado",
+   "esperando": "mais",
+   "certo": {
+    "intencao": "despedida"
+   },
+   "disse": {}
+  }
+ ]
+}
