@@ -1,0 +1,725 @@
+{
+ "hoje": "2027-01-06",
+ "falas": [
+  {
+   "fala": "sim, só que eu queria com outro barbeiro",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode, mas antes me diz quanto é",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá, e tem como ser mais pro fim da tarde?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "beleza, mas e se eu chegar atrasado?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, mas marca pra minha mãe",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode ser na quinta em vez de sexta?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "isso, só muda pra cinco horas",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "certo, mas eu queria fazer a barba junto",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, mas tem vaga antes disso?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá bom... não, espera",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode, quer dizer, deixa eu ver minha agenda",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, aceita pix?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, fica onde mesmo?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "perfeito, e demora quanto?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "claro, mas vocês cortam cabelo de mulher?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "fechado, se meu carro ficar pronto",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "combinado, eu confirmo amanhã",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá ótimo, mas não sei se consigo sair do trabalho",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode ser, vou falar com meu marido e retorno",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, mas eu achei que era de manhã",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "isso não",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "certo não, eu disse quinta",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "serve não",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "quero não, obrigado",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode esquecer",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, cancela tudo",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá, deixa quieto",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, só que no dia nove",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode ser às quatro e meia?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "beleza, quatro horas de sábado",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "confirmado o quê? não ouvi direito",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode repetir a hora?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "certo, que dia você falou?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, é com o Nilo mesmo?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, vocês têm estacionamento?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá bom filha, a mãe já vai",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "isso, desliga a televisão",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode entrar, tá aberto",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, peraí que tão me chamando",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, alô? tá me ouvindo?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode ser que dê, não sei ainda",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "talvez sim",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "acho que sim, mas não tenho certeza",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "se der eu vou sim",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, se eu conseguir carona",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode marcar dois horários?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode marcar também pro meu filho?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, e marca outro pra sábado",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, mas no lugar do corte quero só a barba",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "certo, troca o nome pra Roberto",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "isso, mas o sobrenome é Souza",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá, mas pode ser meia hora depois?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode adiantar um pouco?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, mas é muito tarde pra mim",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, só que eu saio do serviço às cinco",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "beleza, mas quinze pras quatro eu consigo",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode confirmar com ele primeiro?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, o corte é com máquina ou tesoura?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "isso aí, quer dizer, quase, é barba",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok ok, mas me fala o preço",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "certo, e se eu quiser cancelar depois?",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "positivo... negativo, negativo",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim senhor, quer dizer, senhora, mas muda pra quinta",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá bom, vou ver e te aviso",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "aham, depois eu vejo",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "uhum, deixa eu pensar melhor",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode ser, mas me dá um minutinho",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, mas eu prefiro sábado cedo",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, porém às cinco e meia",
+   "cena": "marcar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, mas é o de sábado que eu quero cancelar",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode, quer dizer, não, deixa marcado",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá, mas dá pra só trocar o dia?",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, mas eu perco o sinal?",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "cancela o das dez",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim, o da barba",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode cancelar o de quinta",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "não cancela não",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode deixar como tá",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "sim? cancelar o quê?",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "tá bom, mas eu não pedi pra cancelar",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "ok, espera, não é esse",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "pode ser depois? agora não posso falar",
+   "cena": "cancelar",
+   "e_sim": false
+  },
+  {
+   "fala": "isso, pode fechar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode confirmar sim, obrigado",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá perfeito",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "é isso mesmo, pode marcar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim senhor",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "com certeza, pode confirmar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá ótimo assim",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode, por favor",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "isso, sexta às quatro, pode confirmar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "confirmo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá confirmado",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode sim, muito obrigado",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "beleza, pode marcar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "ok, fechado",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "certo, pode confirmar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, tá certo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "exato",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "correto, pode marcar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "isso aí mesmo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode pode, tá ótimo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "maravilha, pode confirmar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, é isso",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá bom, pode marcar então",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "ótimo, obrigada",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode confirmar, moça",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, quatro da tarde na sexta",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "perfeito",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá certinho, pode marcar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "isso mesmo, no nome de Carlos",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "claro, pode sim",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, confirma pra mim",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tudo certo, pode confirmar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode ser sim",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "afirmativo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "bora",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, eu confirmo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá joia",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "show, pode marcar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "isso, corte às quatro",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "ok, tá bom",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode mandar ver",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, pode ser nesse horário mesmo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá legal",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "é, pode confirmar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "então tá, pode marcar",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode deixar assim",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "certíssimo",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "isso, obrigado",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, por gentileza",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá fechado então",
+   "cena": "marcar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, pode cancelar",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "isso, pode cancelar",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "cancela, por favor",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode cancelar sim",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, esse mesmo",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "é esse, pode cancelar",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "confirmo o cancelamento",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "pode, obrigado",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "tá bom, cancela",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "sim, o de sexta às quatro",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "isso mesmo, pode desmarcar",
+   "cena": "cancelar",
+   "e_sim": true
+  },
+  {
+   "fala": "claro",
+   "cena": "cancelar",
+   "e_sim": true
+  }
+ ]
+}
