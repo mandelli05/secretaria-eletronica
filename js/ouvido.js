@@ -3,6 +3,8 @@
 import * as cal from './calendario.js';
 
 export const ESPERA_NUMERO_SOLTO = ['hora', 'confirmar', 'mudar'];
+const DEPOIS_DE_UMA = new Set(['hora', 'horas', 'e', 'da', 'de', 'semana', 'semanas']);
+const ANTES_DE_UMA = new Set(['a', 'as', 'pela', 'pelas', 'da', 'das', 'ate']);
 
 export const fichaVazia = () => ({ intencao: null, sim: null, servico: null, dia: null, hora: null, periodo: null, desde: null,
   ate: null, ordinal: null, campo: null, nome: null, saudou: false });
@@ -91,7 +93,12 @@ export function criarOuvido(lingua) {
       const p = palavras[i], unidade = NUM.get(palavras[i + 2]) ?? 0;
       if (DEZENAS.has(p) && i + 2 < palavras.length && palavras[i + 1] === 'e' && unidade >= 1 && unidade <= 9) { saida.push(String(NUM.get(p) + unidade)); i += 3; }
       else if (p === 'primeiro' && (ult(saida) === 'dia' || (i + 2 < palavras.length && palavras[i + 1] === 'de' && MESES.has(palavras[i + 2])))) { saida.push('1'); i += 1; }
-      else { saida.push(NUM.has(p) ? String(NUM.get(p)) : p); i += 1; }
+      else if (p === 'um' || p === 'uma') {
+        // "uma coisa" e "qualquer um" não são uma hora. Só vira 1 com cara de hora ou de data por perto.
+        const antes = saida.length ? ult(saida) : '', depois = i + 1 < palavras.length ? palavras[i + 1] : null;
+        const vale = p === 'um' ? antes === 'dia' : depois === null || DEPOIS_DE_UMA.has(depois) || ANTES_DE_UMA.has(antes);
+        saida.push(vale ? '1' : p); i += 1;
+      } else { saida.push(NUM.has(p) ? String(NUM.get(p)) : p); i += 1; }
     }
     return saida;
   }

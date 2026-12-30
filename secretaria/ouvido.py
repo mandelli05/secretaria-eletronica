@@ -83,6 +83,8 @@ _T_SOLTO = re.compile(r"\b(\d{1,2})\b(?![:/])")
 _AS_DUAS = re.compile(r"^(?:quero |pode ser |faz |vou querer )?(?:as duas|os dois)$")
 
 ESPERA_NUMERO_SOLTO = ("hora", "confirmar", "mudar")
+_DEPOIS_DE_UMA = {"hora", "horas", "e", "da", "de", "semana", "semanas"}
+_ANTES_DE_UMA = {"a", "as", "pela", "pelas", "da", "das", "ate"}
 
 
 @dataclass
@@ -144,6 +146,13 @@ def _em_algarismos(palavras: list[str]) -> list[str]:
         elif p == "primeiro" and ((saida and saida[-1] == "dia") or (
                 i + 2 < len(palavras) and palavras[i + 1] == "de" and palavras[i + 2] in _MESES)):
             saida.append("1")
+            i += 1
+        elif p in ("um", "uma"):
+            # "uma coisa" e "qualquer um" não são uma hora. Só vira 1 com cara de hora ou de data por perto.
+            antes = saida[-1] if saida else ""
+            depois = palavras[i + 1] if i + 1 < len(palavras) else None
+            vale = antes == "dia" if p == "um" else (depois is None or depois in _DEPOIS_DE_UMA or antes in _ANTES_DE_UMA)
+            saida.append("1" if vale else p)
             i += 1
         elif p in _NUM:
             saida.append(str(_NUM[p]))

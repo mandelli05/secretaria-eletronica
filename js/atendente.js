@@ -339,7 +339,8 @@ export class Atendente {
         this.zerar();
         r.falas.push('Tudo bem, continua marcado.', 'Posso ajudar em mais alguma coisa?');
         this.esperando = 'mais';
-      } else if (f.sim === true || f.intencao === 'cancelar') this.seOuviu(r);
+      } else if (f.sim === true) this.seOuviu(r);
+      else if (f.intencao === 'cancelar') this.tropeco(r, 'Só para garantir.'); // "cancela" ainda não é um sim: lê de novo e pergunta
       else this.tropeco(r);
       return undefined;
     }

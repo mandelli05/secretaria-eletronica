@@ -444,8 +444,10 @@ class Atendente:
                 r.falas.append("Tudo bem, continua marcado.")
                 r.falas.append("Posso ajudar em mais alguma coisa?")
                 self.esperando = "mais"
-            elif f.sim is True or f.intencao == "cancelar":
+            elif f.sim is True:
                 self._se_ouviu(r)
+            elif f.intencao == "cancelar":      # "cancela" ainda não é um sim: lê de novo e pergunta
+                self._tropeco(r, "Só para garantir.")
             else:
                 self._tropeco(r)
             return
